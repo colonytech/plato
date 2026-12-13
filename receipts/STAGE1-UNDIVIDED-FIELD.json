@@ -1,0 +1,663 @@
+{
+  "schema": "plato.undivided-field.certification.v1",
+  "wasmBytes": 112847,
+  "wasmImports": 0,
+  "live": {
+    "utterance": "design a titanium compliant flexure stage with 2mm travel, 400N load, homologation cutaway, and C11 stiffness solver",
+    "projection": "field",
+    "remoteModelCalls": 0,
+    "resolutionMs": {
+      "firstCall": 20.02,
+      "warmMedian": 5.96,
+      "warmMax": 9.79,
+      "manufacturableMs": 0.47
+    },
+    "deterministic": true,
+    "field": {
+      "present": true,
+      "floats": 96,
+      "kind": 6,
+      "variant": 0,
+      "cutawaySlot45": 1,
+      "cutawaySlot46": 0,
+      "title": "Ti-6Al-4V compliant flexure stage",
+      "renderCutawayMs": 18.8,
+      "renderWholeMs": 22.7,
+      "litPixels": 98296,
+      "cornerSum": 0,
+      "pixelsChangedByCutaway": 14978
+    },
+    "program": {
+      "present": true,
+      "language": "c11",
+      "filename": "crystal_design_flexure_stage.c",
+      "sealedOperators": [
+        "op_e5_preconditioned_cg_cholesky"
+      ],
+      "codeBytes": 12318,
+      "compiled": true,
+      "executed": true,
+      "execVerified": true,
+      "summary": "cc -O3 -std=c11 -Wall -Wextra -Werror + native exec PASS",
+      "stdout": "PLATO_PART flexure_stage k_stage=199.974095 N/mm k_leaf_closed=49.993523716 k_leaf_fem_ldlt=49.993523716 k_leaf_fem_pcg=49.993523716 pcg_iters=1 pcg_relres=4.537e-12 sigma=439.553 MPa sf=2.002 volume=121980.784 mm3 mass=540.375 g\nCRYSTAL_EXEC_PASS design=flexure_stage ops=op_e5_preconditioned_cg_cholesky",
+      "diagnostic": ""
+    },
+    "manufacturable": {
+      "kind": "flexure_stage",
+      "title": "Ti-6Al-4V compliant flexure stage",
+      "material": "Ti-6Al-4V",
+      "stated": {
+        "travelMm": 2,
+        "loadN": 400
+      },
+      "dimensionsMm": {
+        "overallWidth": 136,
+        "overallHeight": 66,
+        "depth": 25.73,
+        "frameWall": 8,
+        "stageWidth": 40,
+        "stageHeight": 40,
+        "leafLength": 40,
+        "leafThickness": 1.03,
+        "leafCount": 4,
+        "travelGap": 5
+      },
+      "volumeMm3": 121980.784,
+      "massG": 540.3749,
+      "structural": {
+        "travelMm": 2,
+        "designLoadN": 400,
+        "stiffnessNPerMm": 199.9741,
+        "forceAtTravelN": 399.948,
+        "maxBendingStressMPa": 439.553,
+        "allowableStressMPa": 440,
+        "safetyFactor": 2.002,
+        "firstModeHz": 163.56,
+        "movingMassG": 189.351
+      },
+      "invariants": [
+        "stage stiffness 4 E b t^3 / L^3 = 199.974 N/mm, so full travel 2 mm takes 399.95 N against the 400 N design load",
+        "leaf bending stress 3 E t d / L^2 = 439.6 MPa <= 440 MPa (safety factor 2.00 on 880 MPa)",
+        "travel gap 5 mm >= 1.5 x travel; leaf slenderness L / t = 38.8 >= 10 (Euler-Bernoulli range)",
+        "four symmetric fixed-guided leaves: parasitic rotation cancels by symmetry; out-of-plane to in-plane leaf stiffness (b / t)^2 = 624"
+      ],
+      "tolerances": [
+        "leaf thickness 1.03 mm +/- 0.0172 mm holds stiffness within +/- 5 % (k ~ t^3)",
+        "wire-EDM profile; remaining dimensions ISO 2768-m"
+      ],
+      "cutaway": {
+        "enabled": true,
+        "planeOffset": 0
+      },
+      "generatorMesh": {
+        "vertices": 96,
+        "edges": 306,
+        "triangles": 204,
+        "eulerCharacteristic": -6,
+        "genus": 4,
+        "expectedGenus": 4,
+        "edgeBalanceOk": true,
+        "b1b2Zero": true,
+        "signedVolumeMm3": 121980.784,
+        "volumeRelErr": 9.544e-16,
+        "watertight": true
+      },
+      "generatorBrep": {
+        "faces": 22,
+        "edges": 60,
+        "vertices": 40,
+        "loops": 30,
+        "genus": 4,
+        "eulerPoincareOk": true,
+        "edgeUseBalanceOk": true
+      },
+      "stlBytes": 43081,
+      "stlSha256": "a3f37804f72a0a3d19d4eba61f0a786d9df89a5f16746dd5c79d4b1ed989faa9",
+      "stepBytes": 25259,
+      "stepSha256": "9ebb1dfb29f09f25373a7bb1f580a5919a3fab5ce15f984fd55e2502af9f1961",
+      "stlTextAudit": {
+        "headerOk": true,
+        "vertices": 96,
+        "edges": 306,
+        "triangles": 204,
+        "degenerate": 0,
+        "normalsUnit": true,
+        "normalsOutwardConsistent": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "fundamentalCycleNonzero": 0,
+        "directedDuplicates": 0,
+        "components": 1,
+        "eulerCharacteristic": -6,
+        "genus": 4,
+        "volumeMm3": 121980.78399999988,
+        "bboxMm": [
+          136,
+          66,
+          25.73
+        ],
+        "watertight": true
+      },
+      "stepTextAudit": {
+        "structureOk": true,
+        "entities": 709,
+        "sequential": true,
+        "danglingRefs": 0,
+        "faces": 22,
+        "edges": 60,
+        "vertices": 40,
+        "loops": 30,
+        "surfaces": {
+          "PLANE": 22
+        },
+        "edgeUseUnbalanced": 0,
+        "loopsClosed": true,
+        "outerBoundFirst": true,
+        "edgeDirectionOk": true,
+        "eulerPoincare": -6,
+        "genus": 4,
+        "maxVertexOnCurveErrMm": 0,
+        "maxEdgeOnSurfaceErrMm": 0,
+        "chainOk": true,
+        "valid": true
+      },
+      "stlVolumeVsClosedFormRelErr": 9.544e-16
+    },
+    "reflexive": {
+      "xi": {
+        "carrier": "M15-W(3,2)",
+        "dataCube": 8,
+        "workspace": 7,
+        "edges": 45,
+        "faces": 15,
+        "h1Cycles": 16,
+        "cubeExact": true
+      },
+      "nu": {
+        "tetrahedralDimension": 1.630929754,
+        "tetrahedralChord": 1.632993162,
+        "minHierarchicalEnergy": 1.098612,
+        "observedEnergy": 1.098669,
+        "equalBranchBalance": 0.9999,
+        "prefixDepth": 5
+      },
+      "z": {
+        "epoch": 433,
+        "operators": 350,
+        "execVerified": 296,
+        "domains": 132,
+        "twinningEdges": 349
+      },
+      "cert": {
+        "vaultSealHex": "e9194f14aa5d718d7c6cafc9",
+        "cubatureStrength": 7,
+        "cubatureNodes": 26
+      }
+    },
+    "pass": true
+  },
+  "family": [
+    {
+      "kind": "flexure_stage",
+      "utterance": "design a titanium compliant flexure stage with 2mm travel, 400N load, homologation cutaway, and C11 stiffness solver",
+      "resolvedKind": "flexure_stage",
+      "material": "Ti-6Al-4V",
+      "dimensionsMm": {
+        "overallWidth": 136,
+        "overallHeight": 66,
+        "depth": 25.73,
+        "frameWall": 8,
+        "stageWidth": 40,
+        "stageHeight": 40,
+        "leafLength": 40,
+        "leafThickness": 1.03,
+        "leafCount": 4,
+        "travelGap": 5
+      },
+      "volumeMm3": 121980.784,
+      "massG": 540.3749,
+      "structural": {
+        "travelMm": 2,
+        "designLoadN": 400,
+        "stiffnessNPerMm": 199.9741,
+        "forceAtTravelN": 399.948,
+        "maxBendingStressMPa": 439.553,
+        "allowableStressMPa": 440,
+        "safetyFactor": 2.002,
+        "firstModeHz": 163.56,
+        "movingMassG": 189.351
+      },
+      "sdfKind": 6,
+      "variant": 0,
+      "cutaway": 1,
+      "stl": {
+        "triangles": 204,
+        "genus": 4,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 9.544e-16,
+        "bboxMm": [
+          136,
+          66,
+          25.73
+        ]
+      },
+      "step": {
+        "faces": 22,
+        "edges": 60,
+        "vertices": 40,
+        "loops": 30,
+        "genus": 4,
+        "surfaces": {
+          "PLANE": 22
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 0
+      },
+      "render": {
+        "ms": 18.8,
+        "lit": 98296,
+        "cornerSum": 0
+      },
+      "elapsedMs": 6.3,
+      "pass": true
+    },
+    {
+      "kind": "bracket",
+      "utterance": "design an aluminum mounting bracket 80mm x 50mm x 6mm with M6 holes and 250N load",
+      "resolvedKind": "bracket",
+      "material": "Al-7075",
+      "dimensionsMm": {
+        "width": 80,
+        "height": 50,
+        "thickness": 6,
+        "holeDiameter": 6.6,
+        "holeCount": 4,
+        "holeSpanX": 60.2,
+        "holeSpanY": 30.2,
+        "slotLength": 43.7,
+        "slotWidth": 6.6
+      },
+      "volumeMm3": 21504.48168,
+      "massG": 60.4276,
+      "structural": {
+        "netSectionMm2": 220.8,
+        "designLoadN": 250,
+        "cantileverStressMPa": 68.161,
+        "safetyFactor": 7.38
+      },
+      "sdfKind": 6,
+      "variant": 1,
+      "cutaway": 0,
+      "stl": {
+        "triangles": 1368,
+        "genus": 5,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.00007664,
+        "bboxMm": [
+          80,
+          50,
+          6
+        ]
+      },
+      "step": {
+        "faces": 14,
+        "edges": 32,
+        "vertices": 24,
+        "loops": 28,
+        "genus": 5,
+        "surfaces": {
+          "PLANE": 8,
+          "CYLINDRICAL_SURFACE": 6
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 2.66e-15
+      },
+      "render": {
+        "ms": 16.6,
+        "lit": 98318,
+        "cornerSum": 0
+      },
+      "elapsedMs": 7.98,
+      "pass": true
+    },
+    {
+      "kind": "housing",
+      "utterance": "machine a stainless housing 60mm diameter 40mm tall with 25mm bore, cutaway, 12 bar",
+      "resolvedKind": "housing",
+      "material": "SS-316L",
+      "dimensionsMm": {
+        "outerDiameter": 60,
+        "height": 40,
+        "boreDiameter": 25,
+        "wall": 17.5,
+        "chamfer": 1
+      },
+      "volumeMm3": 93275.98028,
+      "massG": 746.2078,
+      "structural": {
+        "wallMm": 17.5,
+        "boreIT7Micrometres": 20.9,
+        "internalPressureMPa": 1.2000000000000002,
+        "lameHoopStressMPa": 1.704,
+        "safetyFactor": 120.291
+      },
+      "sdfKind": 5,
+      "variant": 0,
+      "cutaway": 1,
+      "stl": {
+        "triangles": 768,
+        "genus": 1,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.001606,
+        "bboxMm": [
+          60,
+          60,
+          40
+        ]
+      },
+      "step": {
+        "faces": 6,
+        "edges": 6,
+        "vertices": 6,
+        "loops": 12,
+        "genus": 1,
+        "surfaces": {
+          "PLANE": 2,
+          "CYLINDRICAL_SURFACE": 2,
+          "CONICAL_SURFACE": 2
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 5.62e-10
+      },
+      "render": {
+        "ms": 21.5,
+        "lit": 98317,
+        "cornerSum": 0
+      },
+      "elapsedMs": 6.87,
+      "pass": true
+    },
+    {
+      "kind": "vessel",
+      "utterance": "prototype a titanium vessel 80mm diameter 120mm tall with 3mm wall at 20 bar",
+      "resolvedKind": "vessel",
+      "material": "Ti-6Al-4V",
+      "dimensionsMm": {
+        "outerDiameter": 80,
+        "height": 120,
+        "wall": 3,
+        "floor": 4.5,
+        "innerDiameter": 74,
+        "chamfer": 1
+      },
+      "volumeMm3": 106189.496883,
+      "massG": 470.4195,
+      "structural": {
+        "wallMm": 3,
+        "floorMm": 4.5,
+        "capacityMl": 496.747,
+        "internalPressureMPa": 2,
+        "hoopStressMPa": 25.667,
+        "safetyFactor": 34.286
+      },
+      "sdfKind": 5,
+      "variant": 1,
+      "cutaway": 0,
+      "stl": {
+        "triangles": 768,
+        "genus": 0,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.001606,
+        "bboxMm": [
+          80,
+          80,
+          120
+        ]
+      },
+      "step": {
+        "faces": 7,
+        "edges": 6,
+        "vertices": 6,
+        "loops": 12,
+        "genus": 0,
+        "surfaces": {
+          "PLANE": 3,
+          "CYLINDRICAL_SURFACE": 2,
+          "CONICAL_SURFACE": 2
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 5.62e-10
+      },
+      "render": {
+        "ms": 18.9,
+        "lit": 98389,
+        "cornerSum": 0
+      },
+      "elapsedMs": 6.39,
+      "pass": true
+    },
+    {
+      "kind": "lens",
+      "utterance": "design a sapphire lens 25.4mm diameter with 100mm focal length",
+      "resolvedKind": "lens",
+      "material": "Sapphire",
+      "dimensionsMm": {
+        "diameter": 25.4,
+        "radiusOfCurvature": 153.6,
+        "centreThickness": 3.083866,
+        "edgeThickness": 2.032,
+        "sag": 0.525933
+      },
+      "volumeMm3": 1296.276104,
+      "massG": 5.1592,
+      "structural": {
+        "refractiveIndex": 1.768,
+        "effectiveFocalLengthMm": 100.438,
+        "fNumber": 3.9543
+      },
+      "sdfKind": 5,
+      "variant": 2,
+      "cutaway": 0,
+      "stl": {
+        "triangles": 3072,
+        "genus": 0,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.002082,
+        "bboxMm": [
+          25.4,
+          25.4,
+          3.0839
+        ]
+      },
+      "step": {
+        "faces": 3,
+        "edges": 2,
+        "vertices": 2,
+        "loops": 4,
+        "genus": 0,
+        "surfaces": {
+          "CYLINDRICAL_SURFACE": 1,
+          "SPHERICAL_SURFACE": 2
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 4.55e-10
+      },
+      "render": {
+        "ms": 11.3,
+        "lit": 98384,
+        "cornerSum": 0
+      },
+      "elapsedMs": 8.38,
+      "pass": true
+    },
+    {
+      "kind": "impeller",
+      "utterance": "design a titanium impeller 80mm diameter with 8 vanes at 24000 rpm, cross-section",
+      "resolvedKind": "impeller",
+      "material": "Ti-6Al-4V",
+      "dimensionsMm": {
+        "tipDiameter": 80,
+        "hubDiameter": 28,
+        "boreDiameter": 11.2,
+        "height": 20,
+        "vaneThickness": 2.4,
+        "vaneCount": 8
+      },
+      "volumeMm3": 20335.226421,
+      "massG": 90.0851,
+      "structural": {
+        "vaneCount": 8,
+        "vaneLengthMm": 26.0515,
+        "solidity": 0.0764,
+        "speedRpm": 24000,
+        "tipSpeedMPerS": 100.531,
+        "vaneRootStressMPa": 19.664,
+        "safetyFactor": 44.752
+      },
+      "sdfKind": 7,
+      "variant": 0,
+      "cutaway": 1,
+      "stl": {
+        "triangles": 640,
+        "genus": 1,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.000286,
+        "bboxMm": [
+          80,
+          80,
+          20
+        ]
+      },
+      "step": {
+        "faces": 35,
+        "edges": 98,
+        "vertices": 66,
+        "loops": 38,
+        "genus": 1,
+        "surfaces": {
+          "PLANE": 26,
+          "CYLINDRICAL_SURFACE": 9
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 3.44e-10
+      },
+      "render": {
+        "ms": 26.5,
+        "lit": 98383,
+        "cornerSum": 0
+      },
+      "elapsedMs": 7.29,
+      "pass": true
+    },
+    {
+      "kind": "heat_exchanger",
+      "utterance": "aluminum heat exchanger 60mm diameter 60mm long with 16 fins",
+      "resolvedKind": "heat_exchanger",
+      "material": "Al-7075",
+      "dimensionsMm": {
+        "tipDiameter": 60,
+        "hubDiameter": 24,
+        "boreDiameter": 14.4,
+        "height": 60,
+        "vaneThickness": 1.2,
+        "vaneCount": 16
+      },
+      "volumeMm3": 38113.512899,
+      "massG": 107.099,
+      "structural": {
+        "vaneCount": 16,
+        "vaneLengthMm": 18.015,
+        "solidity": 0.1019,
+        "wettedAreaMm2": 39112.23,
+        "finEfficiency": 0.936,
+        "areaToVolumePerMm": 1.0262
+      },
+      "sdfKind": 7,
+      "variant": 1,
+      "cutaway": 0,
+      "stl": {
+        "triangles": 768,
+        "genus": 1,
+        "watertight": true,
+        "b1b2NonzeroEntries": 0,
+        "edgesNotSharedByTwo": 0,
+        "volumeRelErrVsClosedForm": 0.000194,
+        "bboxMm": [
+          60,
+          60,
+          60
+        ]
+      },
+      "step": {
+        "faces": 67,
+        "edges": 194,
+        "vertices": 130,
+        "loops": 70,
+        "genus": 1,
+        "surfaces": {
+          "PLANE": 50,
+          "CYLINDRICAL_SURFACE": 17
+        },
+        "valid": true,
+        "maxEdgeOnSurfaceErrMm": 9.41e-9
+      },
+      "render": {
+        "ms": 40.2,
+        "lit": 98381,
+        "cornerSum": 0
+      },
+      "elapsedMs": 6.55,
+      "pass": true
+    }
+  ],
+  "control": [
+    {
+      "q": "show me a sunlit meadow with wildflowers and a stream",
+      "projection": "field",
+      "manufacturable": false,
+      "reflexivePresent": true,
+      "pass": true
+    },
+    {
+      "q": "write a blake3 merkle hasher in c11",
+      "projection": "program",
+      "manufacturable": false,
+      "reflexivePresent": true,
+      "pass": true
+    },
+    {
+      "q": "write a balanced bracket parser in python",
+      "projection": "program",
+      "manufacturable": false,
+      "reflexivePresent": true,
+      "pass": true
+    },
+    {
+      "q": "what is the m15 symplectic carrier?",
+      "projection": "correspondence",
+      "manufacturable": false,
+      "reflexivePresent": true,
+      "pass": true
+    },
+    {
+      "q": "write a dual number lens tolerancing in typescript",
+      "projection": "program",
+      "manufacturable": false,
+      "reflexivePresent": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

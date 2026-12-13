@@ -1,0 +1,54 @@
+{
+  "schema": "colony.zenodo.publish.v1",
+  "published_utc": "2026-12-13T20:32:43.084088+00:00",
+  "record_id": 25165509,
+  "conceptrecid": "25165508",
+  "version": "2.0.0",
+  "doi": "10.5281/zenodo.25165509",
+  "conceptdoi": "10.5281/zenodo.25165508",
+  "doi_url": "https://doi.org/10.5281/zenodo.25165509",
+  "conceptdoi_url": "https://doi.org/10.5281/zenodo.25165508",
+  "record_url": "https://zenodo.org/record/25165509",
+  "api_url": "https://zenodo.org/api/records/25165509",
+  "public_readback_http": {
+    "record_html": 200,
+    "record_api": 200
+  },
+  "files": [
+    {
+      "filename": "plato.pdf",
+      "bytes": 257275,
+      "sha256": "309bccc98858f9ef5ac69ff2e940b2f8a071a4e19676fd56f06f0a7b02ee4a5f",
+      "md5": "ec8f2414fa4ada457e7ec657f7e810a5",
+      "zenodo_checksum": "md5:ec8f2414fa4ada457e7ec657f7e810a5"
+    },
+    {
+      "filename": "plato-from-inference-to-innerface.md",
+      "bytes": 84464,
+      "sha256": "20886077185ea9c5438648241273efde04b80ff4b0cf2c48012b87157dc11eb9",
+      "md5": "ad5045c91041233d56c50ce9d47130e6",
+      "zenodo_checksum": "md5:ad5045c91041233d56c50ce9d47130e6"
+    },
+    {
+      "filename": "plato.tex",
+      "bytes": 157696,
+      "sha256": "99d42bc27a0060d606f9cf999f9c5ad8e5c3c03b255b4f5adbae25b9a3f7d7e1",
+      "md5": "6e2841057ac7d03d4a871f1b6a25e399",
+      "zenodo_checksum": "md5:6e2841057ac7d03d4a871f1b6a25e399"
+    },
+    {
+      "filename": "CITATION.cff",
+      "bytes": 1428,
+      "sha256": "cbfab6fec8e07b1374a9d62a2e6f17da4cee4bd5acba48a92e0ffc246895e5e1",
+      "md5": "9df1ac6a59a1d8fcab86da40a36119be",
+      "zenodo_checksum": "md5:9df1ac6a59a1d8fcab86da40a36119be"
+    },
+    {
+      "filename": "SCRIBE-GATE-RECEIPT.json",
+      "bytes": 1038,
+      "sha256": "db82e3025006d936773808dd3e11ec48f8e00fd716ba698323931a9e5dffddb4",
+      "md5": "4842827d0a1b1e28106703123282c529",
+      "zenodo_checksum": "md5:4842827d0a1b1e28106703123282c529"
+    }
+  ]
+}

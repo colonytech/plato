@@ -1,0 +1,96 @@
+{
+  "blender": "5.2.3 LTS",
+  "files": [
+    {
+      "file": "family_flexure_stage.stl",
+      "vertices": 96,
+      "edges": 306,
+      "faces": 204,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": -6,
+      "genus": 4.0,
+      "volume_mm3": 121980.78465661616,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_bracket.stl",
+      "vertices": 676,
+      "edges": 2052,
+      "faces": 1368,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": -8,
+      "genus": 5.0,
+      "volume_mm3": 21506.129670218397,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_housing.stl",
+      "vertices": 384,
+      "edges": 1152,
+      "faces": 768,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": 0,
+      "genus": 1.0,
+      "volume_mm3": 93126.21456892656,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_vessel.stl",
+      "vertices": 386,
+      "edges": 1152,
+      "faces": 768,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": 2,
+      "genus": 0.0,
+      "volume_mm3": 106018.9958528653,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_lens.stl",
+      "vertices": 1538,
+      "edges": 4608,
+      "faces": 3072,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": 2,
+      "genus": 0.0,
+      "volume_mm3": 1293.5775201083545,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_impeller.stl",
+      "vertices": 320,
+      "edges": 960,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": 0,
+      "genus": 1.0,
+      "volume_mm3": 20329.40989295258,
+      "closed_manifold": true
+    },
+    {
+      "file": "family_heat_exchanger.stl",
+      "vertices": 384,
+      "edges": 1152,
+      "faces": 768,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "flipped_normal_edges": 0,
+      "euler_characteristic": 0,
+      "genus": 1.0,
+      "volume_mm3": 38106.12499194176,
+      "closed_manifold": true
+    }
+  ]
+}

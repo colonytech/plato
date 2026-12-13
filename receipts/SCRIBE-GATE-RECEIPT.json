@@ -1,0 +1,49 @@
+{
+  "schema": "colony.scribe.gate.v1",
+  "version": "1.0.0",
+  "file": "plato-from-inference-to-innerface.md",
+  "sha256": "20886077185ea9c5438648241273efde04b80ff4b0cf2c48012b87157dc11eb9",
+  "status": "FAIL",
+  "checks": {
+    "lint": {
+      "ok": true,
+      "flagged": 0,
+      "total": 365,
+      "hits": []
+    },
+    "operator": {
+      "ok": true,
+      "dist": 0.0,
+      "slop_load": 0.0,
+      "self_sabotage": 0.0,
+      "top_actions": []
+    },
+    "ranker": {
+      "ok": true,
+      "score": null,
+      "hard_pass": true
+    },
+    "factdiff": {
+      "ok": true,
+      "checked": false,
+      "summary": null
+    },
+    "meter": {
+      "ok": false,
+      "checked": true,
+      "bar": 94,
+      "result": {
+        "ai_pct": 100,
+        "assisted_pct": 0,
+        "human_pct": 0,
+        "fraction_ai": 1.0,
+        "fraction_ai_assisted": 0.0,
+        "fraction_human": 0.0,
+        "header": "Fully AI-assisted text",
+        "words": 10250,
+        "paragraphs": 214,
+        "elapsed_s": 11.11
+      }
+    }
+  }
+}
