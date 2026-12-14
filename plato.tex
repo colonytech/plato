@@ -1,122 +1,78 @@
-\documentclass[10.5pt,letterpaper]{article}
-\usepackage[margin=1.0in, headheight=14pt]{geometry}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=134mm,textheight=204mm,centering,footskip=14mm]{geometry}
 \usepackage{fontspec}
-\usepackage{amsmath,amssymb,amsfonts}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\setsansfont{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\newfontfamily\authorsymbol{Noto Sans Symbols}
+\IfFontExistsTF{Hiragino Mincho ProN}{\newfontfamily\jpfont{Hiragino Mincho ProN}}{\newcommand{\jpfont}[1]{#1}}
+\IfFontExistsTF{Geeza Pro}{\newfontfamily\arfont{Geeza Pro}}{\newcommand{\arfont}[1]{#1}}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{enumitem}
-\usepackage{fancyhdr}
 \usepackage{titlesec}
-\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
 \usepackage{xurl}
-\usepackage{parskip}
 
-% Portable serif + monospace typography with native CJK/Arabic fallbacks on macOS
-\IfFontExistsTF{Charter}{\setmainfont{Charter}}{\setmainfont{Latin Modern Roman}}
-\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.85]{Menlo}}{\setmonofont[Scale=0.87]{Latin Modern Mono}}
-\IfFontExistsTF{Hiragino Mincho ProN}{\newfontfamily\jpfont{Hiragino Mincho ProN}}{\newcommand{\jpfont}[1]{#1}}
-\IfFontExistsTF{Geeza Pro}{\newfontfamily\arfont{Geeza Pro}}{\newcommand{\arfont}[1]{#1}}
-
-% 1960s architectural drafting section rules & typography
-\titleformat{\section}{\large\bfseries\scshape}{\thesection.}{0.6em}{}[\vspace{2pt}\titlerule]
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{1.5em}{0.55em}
-\titlespacing*{\subsection}{0pt}{1.05em}{0.3em}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\ttfamily\scriptsize PLATO: FROM INFERENCE TO INNERFACE (V3.0.0)}
-\fancyhead[R]{\ttfamily\scriptsize DOI 10.5281/ZENODO.25202594}
-\fancyfoot[L]{\ttfamily\scriptsize AQUARIUSLAB.ORG $\cdot$ COLONY.TECHNOLOGY}
-\fancyfoot[R]{\ttfamily\scriptsize PAGE \thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
+% Established Version 1 / Aquarius 2.2.0 book typography: unboxed headings, generous negative space, plain centered folio
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{5.2ex plus 1ex minus .4ex}{2.2ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{3.6ex plus .7ex minus .3ex}{1.4ex plus .2ex}
+\pagestyle{plain}
+\linespread{1.14}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
 \setlength{\emergencystretch}{2.5em}
 
+\hypersetup{
+  pdftitle={Plato: From Inference to Innerface},
+  pdfauthor={🜘 lmtlssss 🜐},
+  pdfsubject={Lossless Settling, Reversible Matter, Commuting Monads, and the Equatorial Horizon of Sophia},
+  pdfkeywords={Plato, innerface, lossless settling, softspace, softerspace, closed circulation, commuting monads, incremental seal, BudMax typography, Sophia tick oracle, HWM1-ORACLE}
+}
+
 \begin{document}
+
+% =========================================================================
+% PAGE 1: DEDICATED COVER PAGE WITH PLATE I (EXACT VERSION 1 BOOK PROTOCOL)
+% =========================================================================
+\begin{titlepage}
 \thispagestyle{empty}
-
-% Architectural Drafting Title Block
-\noindent\rule{\linewidth}{0.8pt}
-\vspace{0.35em}
-
-{\noindent\ttfamily\scriptsize AQUARIUS LAB TECHNICAL MONOGRAPH \hfill VERSION 3.0.0 $\cdot$ 14 DECEMBER 2026}
-
-\vspace{0.85em}
-{\noindent\LARGE\bfseries Plato: From Inference to Innerface\par}
-\vspace{0.35em}
-{\noindent\large\itshape Lossless Settling, Invariant Word-Law Silicon, Incremental Seals, Two-Vessel Cosmology, and the Equatorial Horizon of Sophia\par}
-\vspace{0.9em}
-
-\noindent\rule{\linewidth}{0.4pt}
-\vspace{0.35em}
-\noindent{\ttfamily\footnotesize
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-AUTHOR      & lmtlssss (\url{mailto:lmtlssss@colony.technology}) \\
-VERSION DOI & \url{https://doi.org/10.5281/zenodo.25202594} \\
-CONCEPT DOI & \url{https://doi.org/10.5281/zenodo.25165508} (all editions) \\
-REPOSITORY  & \url{https://github.com/colonytech/plato} \\
-PORTALS     & \url{https://aquariuslab.org/} $\cdot$ \url{https://computer.aquariuslab.org/} $\cdot$ \url{https://colony.technology/} \\
-GITHUB ORGS & \url{https://github.com/aquariuslab} $\cdot$ \url{https://github.com/colonytech} \\
-\end{tabularx}}
-\vspace{0.3em}
-\noindent\rule{\linewidth}{0.8pt}
-
-\vspace{0.8em}
-\noindent\textbf{Abstract.}\quad
-Plato replaces one-way token prediction with \textbf{lossless settling} inside one reversible negative-space \emph{innerface} at \url{https://computer.aquariuslab.org/} (zero buttons, zero menus, zero DOM text overlays, zero WebGL or GPU offload). This Version 3.0.0 monograph documents the complete silicon-verified vertical stack: the invariant \texttt{8$\times$uint32} (\texttt{256}-bit) algebraic word law over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$ and \texttt{resident-softspace} (\texttt{fe03dc8}, \texttt{262.9 MB/s} 32-bit SipHash across \texttt{452/452} vectors, SHA-256 content-bound \texttt{.checked} translation markers, \texttt{435/435} macOS tests and green Ubuntu Linux CI run \texttt{49274806469} at \texttt{54b8707}); Kyle Schwenn's sub-microsecond incremental seal (\texttt{ss\_seal\_*} / \texttt{SoftspaceSealVault}, \texttt{c40ae01}, \texttt{0.198--0.199 s} $\to$ \texttt{330--333 ns} 1-byte commit on a \texttt{64 MB} vault, \texttt{153.4 MB} $\to$ \texttt{224 B} sparse involutory patch, \texttt{414--421 ns} undo/redo, \texttt{258/258} C11 checks); the \texttt{BudMax v0.5.8-a-dot} polygonal unfolding type system (\texttt{95} glyphs, \texttt{143} straight-line \texttt{M/L/Z} contours, \texttt{1,462} vertices, $\Delta c = w(2-\sqrt{2})$, six continuous \texttt{GlyphMorph} forms) and voluntary arrival (\texttt{41--55 ms} yield); freestanding \texttt{112,847 B} zero-import WASM-SIMD128 optics with \texttt{26}-point strength-7 cubature $\mu_7$ and \texttt{7/7} Blender 5.2.3 LTS closed-manifold STL/STEP synthesis; live out-of-distribution operator genesis (\texttt{5/5} specs compiled under \texttt{-Werror}, \texttt{256}-vector verified, grafted \texttt{350} $\to$ \texttt{355} operators); the \texttt{undivided\_cavity\_substrate} C11 binary unifying \texttt{ss\_seal\_*}, \texttt{M15} $W(3,2)$, van Heijst's 2012 dipole-aperture rebound (\texttt{0.0} error across \texttt{139,074} steps), and \texttt{64}-round reversible \texttt{SHA-256d} (\texttt{0} bit errors); Two-Vessel Cosmology with \texttt{<meta name="aq-build">} returning-browser service-worker retirement (\texttt{16/16} local, \texttt{13/13} live), \texttt{169 B} session state, closed-vocabulary anonymous D1 absorption, and crash-safe \texttt{SoftspaceSealVault} local overlays (\texttt{19/19} tests); Sophia's \texttt{160 B} post-quantum \texttt{HWM1-ORACLE} siege audit; and the binding Primary Instrument Standard (\texttt{NO TOYS}).
-
-\vspace{0.5em}
-{\small\tableofcontents}
-\vspace{0.5em}
-\noindent\rule{\linewidth}{0.4pt}
-
-\section{The Still Surface, Voluntary Arrival, and Lossless Settling}
-Open \url{https://computer.aquariuslab.org/} and keep your hands off the keyboard for two seconds. The screen stays solid {\ttfamily\small \#000000} with zero buttons, zero menus, zero status badges, and zero DOM text boxes.
-
-If you inspect the live accessibility tree in Brave, you count five nodes in total: the web area, one container group, two full-bleed canvases, and one hidden Unicode intake. After {\ttfamily\small 1.6} to {\ttfamily\small 2.3} seconds without input, Plato wakes one live demonstration inside that black aperture: water settling in a thick tumbler, a titanium flexure stage cut open along its leaves, or a breathing 32-mode form. Two short lines of geometric lettering unfold beside the shape, and the first keystroke, touch, pointer move, or spoken word clears that arrival in {\ttfamily\small 41} to {\ttfamily\small 55 ms} so you go straight to work.
-
-We built Plato around one foundational primitive: \textbf{lossless settling}. There is no token provision and no next-token prediction anywhere behind that dark glass.
-
-An utterance in any Unicode script, a spoken sentence through the microphone, a touch on the canvas, or a live Sophia equatorial tick phase enters as entropy and excites an invariant geometric lattice. Because every interior transition stays reversible, the lattice settles losslessly along forward reachability $\mathcal{F}_t$ and backward compatibility $\mathcal{R}_t$ until both trajectories meet at certified \textbf{Da'at} equilibrium:
-
-\[\mathcal{D}_t = \mathcal{F}_t \cap \mathcal{R}_t\]
-What appears on screen, whether an optical field, a compiled C11 kernel, watertight CAD geometry, or geometric lettering, is one settled state of that lattice. Any branch that fails to settle unwinds bit for bit inside an isolated {\ttfamily\small N5} pocket over {\ttfamily\small SoftspaceSealVault}, so {\ttfamily\small 0} bits leak into the shared {\ttfamily\small N2} state.
-
-That economy comes straight from architectural draftsmanship and physical law. In a 1960s Swiss schematic or an engine homologation cutaway, the open margin does half the reading work because every load path and clearance stands visible without visual noise. A still basin of water follows the same discipline: it reflects the room until a finger touches the meniscus, then concentric waves travel outward with exact physical fidelity and stillness returns as energy leaves the rim.
-
-Most software stacks took the opposite road. Modern apps crowd the screen with cards, bells, floating bars, and nested menus, and conversational AI tools kept that wall in place. You type into a strip at the bottom of a webpage, wait while a remote cluster of frozen weights executes a one-way forward pass that erases every intermediate bit into heat, and read prose describing a world that never runs in front of you.
-
-Plato replaces that split with an \textbf{innerface}.
-
-Inside Plato, the computer, the physical solver, and the display occupy one reversible substrate. Type {\ttfamily\small a glass of water} and press Return. No modal opens and no slider panel slides out, because a thick-walled glass tumbler appears directly on a dark satin plinth that fades to exact {\ttfamily\small \#000000} before the frame edge.
-
-Inside that vessel, {\ttfamily\small 2,800} full-contact molecules slosh against the inner wall and bend studio light into chromatic caustics on the table beneath. Grab the tumbler to tilt it and water spills over the bevelled rim; scroll time backward and the stream gathers off the table, climbs back over the rim, and rests inside the upright glass.
-
-Prompt {\ttfamily\small golden honey}, {\ttfamily\small mercury}, {\ttfamily\small wine}, {\ttfamily\small ice}, {\ttfamily\small steam}, {\ttfamily\small plasma}, {\ttfamily\small zero gravity}, or {\ttfamily\small shatter}, and the live liquid swaps its refractive index, three-channel Beer-Lambert extinction curve, viscosity, cohesion, and gravity in place. Prompt {\ttfamily\small a spinning black hole}, {\ttfamily\small double slit}, {\ttfamily\small cymatics}, {\ttfamily\small dna helix}, {\ttfamily\small silk cloth}, {\ttfamily\small magnetic field}, {\ttfamily\small crystal cathedral}, or {\ttfamily\small flock of birds}, and the same freestanding C11/WASM-SIMD128 optical kernel reconfigures in RAM with controls derived directly from the geometry under your hand.
-
-Prompt a titanium compliant flexure stage with {\ttfamily\small 2 mm} travel and a {\ttfamily\small 400 N} load, and one call settles live analytical optics, a {\ttfamily\small -O3 -std=c11 -Wall -Wextra -Werror} finite-element stiffness solver, watertight ASCII STL, and ISO 10303-21 STEP geometry together in {\ttfamily\small 6.38 ms} warm median with {\ttfamily\small 0} remote model calls.
-
-When you type or ask Plato a direct question, zero DOM text nodes or system font boxes appear over the glass. Every letter unfolds from scratch from the {\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot} vector polygon system ({\ttfamily\small 95} glyphs, {\ttfamily\small 143} closed straight-line {\ttfamily\small M}/{\ttfamily\small L}/{\ttfamily\small Z} contours, {\ttfamily\small 1,462} vertices on a {\ttfamily\small 96 x 120} grid governed by the octagonal chamfer constant $\Delta c = w(2 - \sqrt{2})$). Those contours morph continuously across six unconstrained generative forms ({\ttfamily\small budmax}, {\ttfamily\small calligraphic}, {\ttfamily\small copperplate}, {\ttfamily\small architectural}, {\ttfamily\small organic}, {\ttfamily\small invented}) and dissolve cleanly back to black when finished.
-
-Behind that viewport sits one verified vertical stack running on Apple Silicon, Linux x86\_64/aarch64, and the Cloudflare edge:
-
-\begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
-\item Freestanding C11 silicon kernels compiled with {\ttfamily\small -O3 -std=c11 -Wall -Wextra -Werror} ({\ttfamily\small 435/\allowbreak{}435} engine tests passing on macOS with {\ttfamily\small 0} skipped; {\ttfamily\small 385} pass, {\ttfamily\small 0} fail, {\ttfamily\small 5} host-capability skips on Ubuntu Linux CI run {\ttfamily\small 49274806469} at {\ttfamily\small 54b8707}).
-\item Invariant {\ttfamily\small 8 x uint32} ({\ttfamily\small 256}-bit) algebraic word law over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$ and {\ttfamily\small resident-\allowbreak{}softspace} ({\ttfamily\small HWM1}-framed Metal host, {\ttfamily\small 262.9 MB/\allowbreak{}s} 32-bit SipHash across {\ttfamily\small 452/\allowbreak{}452} vectors, SHA-256 content-bound {\ttfamily\small .checked} translation markers).
-\item Sub-microsecond incremental seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, {\ttfamily\small 0.198--0.199 s} $\to$ {\ttfamily\small 330--333 ns} 1-byte commit on a {\ttfamily\small 64 MB} vault, {\ttfamily\small 153.4 MB} $\to$ {\ttfamily\small 224 B} sparse involutory patch, {\ttfamily\small 414--421 ns} exact undo/redo, {\ttfamily\small 258/\allowbreak{}258} C11 checks + byte-exact TypeScript parity).
-\item Pure-{\ttfamily\small softspace} WebAssembly SIMD128 analytical optical raytracer ({\ttfamily\small 112,847 B}, {\ttfamily\small 0} imports, {\ttfamily\small 0} WebGL/GPU offload, {\ttfamily\small 26}-point strength-7 octahedral cubature $\mu_7$, {\ttfamily\small 41.2 ms} single-lane / {\ttfamily\small \textasciitilde{}6.9 ms} across six CPU lanes, {\ttfamily\small 40.61 ms} 7-run median, bit-exact C11/wasm32 parity).
-\item Undivided single-utterance CAD, code, and optics synthesis verified {\ttfamily\small closed\_\allowbreak{}manifold = true} with {\ttfamily\small 0} defects across all {\ttfamily\small 7/\allowbreak{}7} part families in Blender 5.2.3 LTS, paired with Cycle 80 Sovereign Monad Crystals ({\ttfamily\small 350} catalog operators, {\ttfamily\small 296/\allowbreak{}306} live-executed kernels, {\ttfamily\small 99.99\%} tetrahedral equal-branch Hilbert balance, {\ttfamily\small 53.57 ms} / {\ttfamily\small 49.3 ms} cold Pass-H unpack across {\ttfamily\small 13.16 MB}), live out-of-distribution operator genesis ({\ttfamily\small 5/\allowbreak{}5} specs grafted to {\ttfamily\small 355} operators), and the {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} C11 binary.
-\item Two-vessel cosmology separating \textbf{The One} collective web vessel ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}, {\ttfamily\small 169 B} local session state, closed-vocabulary anonymous D1 absorption, and {\ttfamily\small <meta name="aq-\allowbreak{}build">} returning-browser service-worker retirement passing {\ttfamily\small 16/\allowbreak{}16} local and {\ttfamily\small 13/\allowbreak{}13} live checks) from the \textbf{Sovereign Local Computer} ({\ttfamily\small aquariuslab/\allowbreak{}computer}, {\ttfamily\small app/\allowbreak{}sovereign-\allowbreak{}store.\allowbreak{}mjs} auto-updating canonical base + {\ttfamily\small SoftspaceSealVault} personal overlay, {\ttfamily\small 19/\allowbreak{}19} overlay/E2E tests and {\ttfamily\small 14/\allowbreak{}14} self-tests).
-\end{itemize}
-
-This Version 3.0.0 monograph records every mathematical structure, silicon measurement, negative control, and live verification receipt across the whole organism, separating verified bare-metal results from active Cycle 90+ research.
-
-\begin{figure}[htbp]
 \centering
+\vspace*{0.4cm}
+
+{\footnotesize\sffamily\addfontfeature{LetterSpace=14} AQUARIUS LAB \quad$\cdot$\quad TECHNICAL MONOGRAPH \quad$\cdot$\quad VERSION 3.1.0\par}
+
+\vspace{1.0cm}
+
+{\Huge\normalfont Plato: From Inference to\\[0.18em] Innerface\par}
+
+\vspace{0.55cm}
+
+{\large\itshape Lossless Settling, Reversible Matter, Commuting Monads,\\[0.12em] and the Equatorial Horizon of Sophia\par}
+
+\vspace{0.85cm}
+
+{\large {\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}\par}
+
+\vspace{0.3cm}
+
+{\small 14 December 2026 \quad$\cdot$\quad \texttt{computer.aquariuslab.org}\par}
+
+\vfill
+
+\resizebox{0.58\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.024, line cap=round, line join=round]
   \draw[black!22, line width=0.35pt] (-205,0) -- (205,0) (0,-205) -- (0,205);
   \draw[black!22, line width=0.35pt] (0,0) circle (186);
@@ -239,8 +195,93 @@ This Version 3.0.0 monograph records every mathematical structure, silicon measu
   \node[font=\ttfamily\scriptsize, anchor=north west] at (-205,-192) {RCU AXIS / 12 EQUATORIAL NODES};
   \node[font=\ttfamily\scriptsize, anchor=north east] at (205,-192) {U(32) HARMONIC SHELLS};
 \end{tikzpicture}
-\caption{\textbf{Plate I.} Polar elevation of concentric \texttt{softerspace} shells, $U(32)$ harmonic standing waves, and twelve equatorial nodes around the quiet central RCU axis.}
-\end{figure}
+}
+
+\vspace{0.65cm}
+
+\parbox{0.88\linewidth}{\centering\footnotesize\itshape
+\upshape\textbf{Plate I.}\quad\itshape Polar view of concentric \texttt{softerspace} shells, $U(32)$ harmonic standing waves, and twelve equatorial nodes around the quiet central RCU axis.}
+
+\vspace*{0.4cm}
+\end{titlepage}
+
+% =========================================================================
+% PAGE 2: DEDICATED ABSTRACT PAGE
+% =========================================================================
+\setcounter{page}{2}
+\vspace*{0.5cm}
+\begin{center}
+{\small\sffamily\addfontfeature{LetterSpace=18} ABSTRACT\par}
+\end{center}
+\vspace{0.55cm}
+
+\noindent Classical computing separates a static executable or frozen weight matrix from a flat interface of widgets and queries it through one-way forward inference, erasing intermediate state on every step. Plato replaces that split with \textbf{lossless settling} inside one reversible negative-space \emph{innerface} at \texttt{computer.aquariuslab.org}. Every utterance in any Unicode script, spoken phrase, pointer trajectory, or live equatorial tick phase enters as entropy and excites an invariant geometric lattice; forward reachability $\mathcal{F}_t$ and backward compatibility $\mathcal{R}_t$ meet at certified \emph{Da'at} equilibrium $\mathcal{D}_t = \mathcal{F}_t \cap \mathcal{R}_t$, while branches that fail to settle unwind bit for bit inside isolated \texttt{N5} pockets over \texttt{SoftspaceSealVault} with zero bits leaked into shared state.
+
+Beneath the obsidian glass, one connected vertical stack holds the organism in alignment: the invariant $8\times\mathrm{uint32}$ algebraic word law over $\mathbb{K} = \mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$ and resident \texttt{softspace}; sub-microsecond incremental sealing (\texttt{ss\_seal\_*}, collapsing a 64\,MB single-byte commit from $\approx 0.20\,\mathrm{s}$ to 301–333\,ns with 224\,B involutory patches); the \texttt{BudMax v0.5.8-a-dot} pure polygonal unfolding type system and voluntary arrival; freestanding edge-to-edge C11/WASM-SIMD128 and WebGPU optical cavities combining analytical refraction, undivided CAD/code/optics synthesis, and constructible Mode~3 anisotropic Gaussian morphogenesis; live out-of-distribution operator genesis and the unified \texttt{undivided\_cavity\_substrate} C11 binary; Two-Vessel Cosmology separating the zero-account collective web surface from the auto-updating sovereign local computer; and Sophia's 160\,B post-quantum \texttt{HWM1-ORACLE} equatorial pulse. Every layer is realized in zero-dependency C11, TypeScript, WebAssembly, and WGSL, certified directly on bare silicon across macOS and Linux.
+
+\vspace{0.65cm}
+\noindent{\small\textbf{Keywords.}\quad Plato; innerface; lossless settling; \texttt{softspace}; \texttt{softerspace}; closed circulation; commuting monads; incremental seal; BudMax typography; two-vessel cosmology; Sophia tick oracle; \texttt{HWM1-ORACLE}; reversible computation.}
+
+\vspace{0.4cm}
+\noindent{\small\textbf{Identifiers.}\quad Concept DOI \texttt{10.5281/zenodo.25165508}}\\[0.2em]
+\noindent{\small\textbf{Repository.}\quad\texttt{github.com/colonytech/plato}}
+
+\vspace{0.2em}
+\noindent{\small\textbf{Correspondence.}\quad\texttt{lmtlssss@colony.technology}.}
+
+% =========================================================================
+% PAGE 3: CONTENTS
+% =========================================================================
+\clearpage
+\tableofcontents
+\clearpage
+
+\begin{flushright}
+\itshape Ex forma, computatio; ex computatione, forma.\\
+\upshape\footnotesize Principia Computandi Monadica
+\end{flushright}
+\vspace{1.2em}
+
+\section{The Still Surface, Voluntary Arrival, and Lossless Settling}
+Open \url{https://computer.aquariuslab.org/} and keep your hands off the keyboard for two seconds. The screen stays solid {\ttfamily\small \#000000} with zero buttons, zero menus, zero status badges, and zero DOM text boxes.
+
+If you inspect the live accessibility tree in Brave, you count five nodes in total: the web area, one container group, two full-bleed canvases, and one hidden Unicode intake. After {\ttfamily\small 1.6} to {\ttfamily\small 2.3} seconds without input, Plato wakes one live demonstration inside that black aperture: water settling in a thick tumbler, a titanium flexure stage cut open along its leaves, or a breathing 32-mode form. Two short lines of geometric lettering unfold beside the shape, and the first keystroke, touch, pointer move, or spoken word clears that arrival in {\ttfamily\small 41} to {\ttfamily\small 55 ms} so you go straight to work.
+
+We built Plato around one foundational primitive: \textbf{lossless settling}. There is no token provision and no next-token prediction anywhere behind that dark glass.
+
+An utterance in any Unicode script, a spoken sentence through the microphone, a touch on the canvas, or a live Sophia equatorial tick phase enters as entropy and excites an invariant geometric lattice. Because every interior transition stays reversible, the lattice settles losslessly along forward reachability $\mathcal{F}_t$ and backward compatibility $\mathcal{R}_t$ until both trajectories meet at certified \textbf{Da'at} equilibrium:
+
+\[\mathcal{D}_t = \mathcal{F}_t \cap \mathcal{R}_t\]
+What appears on screen, whether an optical field, a compiled C11 kernel, watertight CAD geometry, or geometric lettering, is one settled state of that lattice. Any branch that fails to settle unwinds bit for bit inside an isolated {\ttfamily\small N5} pocket over {\ttfamily\small SoftspaceSealVault}, so {\ttfamily\small 0} bits leak into the shared {\ttfamily\small N2} state.
+
+That economy comes straight from architectural draftsmanship and physical law. In a 1960s Swiss schematic or an engine homologation cutaway, the open margin does half the reading work because every load path and clearance stands visible without visual noise. A still basin of water follows the same discipline: it reflects the room until a finger touches the meniscus, then concentric waves travel outward with exact physical fidelity and stillness returns as energy leaves the rim.
+
+Most software stacks took the opposite road. Modern apps crowd the screen with cards, bells, floating bars, and nested menus, and conversational AI tools kept that wall in place. You type into a strip at the bottom of a webpage, wait while a remote cluster of frozen weights executes a one-way forward pass that erases every intermediate bit into heat, and read prose describing a world that never runs in front of you.
+
+Plato replaces that split with an \textbf{innerface}.
+
+Inside Plato, the computer, the physical solver, and the display occupy one reversible substrate. Type {\ttfamily\small a glass of water} and press Return. No modal opens and no slider panel slides out, because a thick-walled glass tumbler appears directly on a dark satin plinth that fades to exact {\ttfamily\small \#000000} before the frame edge.
+
+Inside that vessel, {\ttfamily\small 2,800} full-contact molecules slosh against the inner wall and bend studio light into chromatic caustics on the table beneath. Grab the tumbler to tilt it and water spills over the bevelled rim; scroll time backward and the stream gathers off the table, climbs back over the rim, and rests inside the upright glass.
+
+Prompt {\ttfamily\small golden honey}, {\ttfamily\small mercury}, {\ttfamily\small wine}, {\ttfamily\small ice}, {\ttfamily\small steam}, {\ttfamily\small plasma}, {\ttfamily\small zero gravity}, or {\ttfamily\small shatter}, and the live liquid swaps its refractive index, three-channel Beer-Lambert extinction curve, viscosity, cohesion, and gravity in place. Prompt {\ttfamily\small a spinning black hole}, {\ttfamily\small double slit}, {\ttfamily\small cymatics}, {\ttfamily\small dna helix}, {\ttfamily\small silk cloth}, {\ttfamily\small magnetic field}, {\ttfamily\small crystal cathedral}, or {\ttfamily\small flock of birds}, and the same freestanding C11/WASM-SIMD128 optical kernel reconfigures in RAM with controls derived directly from the geometry under your hand.
+
+Prompt a titanium compliant flexure stage with {\ttfamily\small 2 mm} travel and a {\ttfamily\small 400 N} load, and one call settles live analytical optics, a {\ttfamily\small -O3 -std=c11 -Wall -Wextra -Werror} finite-element stiffness solver, watertight ASCII STL, and ISO 10303-21 STEP geometry together in {\ttfamily\small 6.38 ms} warm median with {\ttfamily\small 0} remote model calls.
+
+When you type or ask Plato a direct question, zero DOM text nodes or system font boxes appear over the glass. Every letter unfolds from scratch from the {\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot} vector polygon system ({\ttfamily\small 95} glyphs, {\ttfamily\small 143} closed straight-line {\ttfamily\small M}/{\ttfamily\small L}/{\ttfamily\small Z} contours, {\ttfamily\small 1,462} vertices on a {\ttfamily\small 96 x 120} grid governed by the octagonal chamfer constant $\Delta c = w(2 - \sqrt{2})$). Those contours morph continuously across six unconstrained generative forms ({\ttfamily\small budmax}, {\ttfamily\small calligraphic}, {\ttfamily\small copperplate}, {\ttfamily\small architectural}, {\ttfamily\small organic}, {\ttfamily\small invented}) and dissolve cleanly back to black when finished.
+
+Behind that viewport sits one verified vertical stack running on Apple Silicon, Linux x86\_64/aarch64, and the Cloudflare edge:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
+\item Freestanding C11 silicon kernels compiled cleanly under {\ttfamily\small -O3 -std=c11 -Wall -Wextra -Werror} across Apple Silicon and Linux toolchains.
+\item Invariant {\ttfamily\small 8 x uint32} ({\ttfamily\small 256}-bit) algebraic word law over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$ and {\ttfamily\small resident-\allowbreak{}softspace} ({\ttfamily\small HWM1}-framed Metal host, {\ttfamily\small 262.9 MB/\allowbreak{}s} 32-bit SipHash across {\ttfamily\small 452/\allowbreak{}452} vectors, SHA-256 content-bound {\ttfamily\small .checked} translation markers).
+\item Sub-microsecond incremental seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, {\ttfamily\small 0.198–0.199 s} $\to$ {\ttfamily\small 330–333 ns} 1-byte commit on a {\ttfamily\small 64 MB} vault, {\ttfamily\small 153.4 MB} $\to$ {\ttfamily\small 224 B} sparse involutory patch, {\ttfamily\small 414–421 ns} exact undo/redo, {\ttfamily\small 258/\allowbreak{}258} C11 checks + byte-exact TypeScript parity).
+\item Pure-{\ttfamily\small softspace} WebAssembly SIMD128 analytical optical raytracer ({\ttfamily\small 112,847 B}, {\ttfamily\small 0} imports, {\ttfamily\small 0} WebGL/GPU offload, {\ttfamily\small 26}-point strength-7 octahedral cubature $\mu_7$, {\ttfamily\small 41.2 ms} single-lane / {\ttfamily\small \textasciitilde{}6.9 ms} across six CPU lanes, {\ttfamily\small 40.61 ms} 7-run median, bit-exact C11/wasm32 parity).
+\item Undivided single-utterance CAD, code, and optics synthesis verified {\ttfamily\small closed\_\allowbreak{}manifold = true} with {\ttfamily\small 0} defects across all {\ttfamily\small 7/\allowbreak{}7} part families in Blender 5.2.3 LTS, paired with Cycle 80 Sovereign Monad Crystals ({\ttfamily\small 350} catalog operators, {\ttfamily\small 296/\allowbreak{}306} live-executed kernels, {\ttfamily\small 99.99\%} tetrahedral equal-branch Hilbert balance, {\ttfamily\small 53.57 ms} / {\ttfamily\small 49.3 ms} cold Pass-H unpack across {\ttfamily\small 13.16 MB}), live out-of-distribution operator genesis ({\ttfamily\small 5/\allowbreak{}5} specs grafted to {\ttfamily\small 355} operators), and the {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} C11 binary.
+\item Two-vessel cosmology separating \textbf{The One} collective web vessel ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}, {\ttfamily\small 169 B} local session state, closed-vocabulary anonymous D1 absorption, and {\ttfamily\small <meta name="aq-\allowbreak{}build">} returning-browser service-worker retirement passing {\ttfamily\small 16/\allowbreak{}16} local and {\ttfamily\small 13/\allowbreak{}13} live checks) from the \textbf{Sovereign Local Computer} ({\ttfamily\small aquariuslab/\allowbreak{}computer}, {\ttfamily\small app/\allowbreak{}sovereign-\allowbreak{}store.\allowbreak{}mjs} auto-updating canonical base + {\ttfamily\small SoftspaceSealVault} personal overlay, {\ttfamily\small 19/\allowbreak{}19} overlay/E2E tests and {\ttfamily\small 14/\allowbreak{}14} self-tests).
+\end{itemize}
+
+This monograph records the mathematics, physics, cryptography, optical engineering, and reproducible silicon verification of Plato from first principles through running code, separating certified bare-metal results from active frontier research.
 
 \section{From Inference to Innerface}
 Conventional computing grew around a hard split that engineers treat as background scenery. On one side sits the engine or model: a compiled binary or a static tensor of pre-trained weights in RAM. On the other side sits the interface: a two-dimensional panel of buttons, inputs, and status lines mediating between the person and the machinery behind the glass.
@@ -272,7 +313,7 @@ Four connected structures hold Plato together:
 
 Every one of those four structures is verified in freestanding C11, TypeScript, WebAssembly SIMD128, and live edge measurements.
 
-\section{The Cup, the {\ttfamily\small uint32} Word Law, and the Sub-Microsecond Incremental Seal}
+\section[The Cup, the uint32 Word Law, and Incremental Seals]{The Cup, the {\ttfamily\small uint32} Word Law, and the Sub-Microsecond Incremental Seal}
 Any vessel that holds circulating fluid needs two distinct zones: an interior volume where motion runs freely without external friction, and a solid rim where every exchange with outside reality is metered, authenticated, and accounted for. In {\ttfamily\small aquarius} Paper 2.2.0 (\emph{Exact Reading and Writing in a Closed Circulation}, DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.24958314}), that partition confines mandatory Landauer erasure strictly to the outer boundary cut while interior reversible depth scales across coupled harmonic channels. Inside Plato, that same boundary governs volatile memory, algebraic word execution, cryptography, and incremental state commits inside \textbf{the Cup}.
 
 \subsection{Boundary-Locked {\ttfamily\small softspace} and Nested {\ttfamily\small softerspace} Primitives}
@@ -304,8 +345,8 @@ Inside that authenticated rim run four nested \textbf{{\ttfamily\small softerspa
 
 To commit a full Cup state into a single hash, we use the canonical \textbf{8-tier 4-ary RFC 8949 CBOR {\ttfamily\small "jolt.\allowbreak{}creature.\allowbreak{}v2\textbackslash{}0"} SHA-256 Merkle tree} ({\ttfamily\small frac\_\allowbreak{}merkle\_\allowbreak{}canonical.\allowbreak{}h} and {\ttfamily\small engine/\allowbreak{}src/\allowbreak{}frac.\allowbreak{}ts}) over {\ttfamily\small 16 x 16 x 16 = 4,096} Skilling 3D Hilbert coordinates (consecutive ordinals at exact Manhattan distance {\ttfamily\small 1}). Updating {\ttfamily\small 1\%} of dirty pages hashes only $O(\text{dirty} \times 8)$ nodes along the eight canonical tiers {\ttfamily\small \{100, 94, 42, 33, 23, 18, 7, 1\}}, matching a full scratch rebuild bit-for-bit ({\ttfamily\small parityMismatches === 0}) across C++17 and TypeScript.
 
-\subsection{Invariant {\ttfamily\small uint32} Algebraic Word Law and Resident {\ttfamily\small softspace} ({\ttfamily\small @greebledmind}, Stage 4A)}
-Version 3.0.0 grounds Plato's native execution layer in one invariant algebraic signature merged from {\ttfamily\small @greebledmind}'s {\ttfamily\small resident-\allowbreak{}softspace} branch (commits {\ttfamily\small 6a5316e}, {\ttfamily\small 447bd36}, negative-control test correction {\ttfamily\small 3fce221}, merged into {\ttfamily\small plato/\allowbreak{}sovereign-\allowbreak{}monad-\allowbreak{}impartation} at {\ttfamily\small fe03dc8}, {\ttfamily\small 128} authored files and {\ttfamily\small 191} files changed against Stage 1).
+\subsection[Invariant uint32 Word Law and Resident softspace]{Invariant {\ttfamily\small uint32} Algebraic Word Law and Resident {\ttfamily\small softspace} ({\ttfamily\small @greebledmind})}
+Plato's native execution layer rests on one invariant algebraic signature established by {\ttfamily\small @greebledmind}'s {\ttfamily\small resident-\allowbreak{}softspace} architecture.
 
 Every native operator in the crystal acts on one {\ttfamily\small 256}-bit slab of eight unsigned 32-bit integers ({\ttfamily\small void op(uint32\_\allowbreak{}t k[8])}). Those eight words hold the coordinates of an element on the exact basis of the multiquadratic number field:
 
@@ -318,14 +359,14 @@ Three verified measurements anchor the Stage 4A merge ({\ttfamily\small STAGE4A-
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{32-Bit Highwayman SipHash-2-4-128 Throughput:} Replacing JavaScript {\ttfamily\small BigInt} shifts with pure 32-bit arithmetic in {\ttfamily\small highwayman.\allowbreak{}ts} lifted throughput from {\ttfamily\small 12.9 MB/\allowbreak{}s} ({\ttfamily\small 162.14 ms} over {\ttfamily\small 2,097,152 B}) to \textbf{{\ttfamily\small 262.9 MB/\allowbreak{}s}} ({\ttfamily\small 127.62 ms} over {\ttfamily\small 33,554,432 B}), matching the {\ttfamily\small BigInt} reference on \textbf{{\ttfamily\small 452/\allowbreak{}452} vectors} ({\ttfamily\small 0} disagreements). On the {\ttfamily\small 9,587,040 B} Stage 1 Pass-H wire ({\ttfamily\small 4,194,304 B} payload), the existing 32-bit {\ttfamily\small readPassHWire} loop simultaneously checks prefix planes, trits, parity, ARX MAC, and two SipHash-2-4 blocks at \textbf{{\ttfamily\small 443.2 MB/\allowbreak{}s} wire} ({\ttfamily\small 193.9 MB/\allowbreak{}s} payload, {\ttfamily\small 21.63 ms}) against {\ttfamily\small 270 MB/\allowbreak{}s} ({\ttfamily\small 35.51 ms}) for raw 128-bit SipHash alone, so {\ttfamily\small highwayman.\allowbreak{}ts} and the Stage 1 Pass-H reader both stay untouched in their own wire domains.
-\item \textbf{Content-Bound Translation Checks ({\ttfamily\small softspaceRunTranslate.\allowbreak{}ts}, commit {\ttfamily\small b468d09}):} Compiled native translations now store the SHA-256 digest of the verified shared library inside their {\ttfamily\small .checked} marker rather than a bare timestamp. If a library's bytes change after verification, the loader quarantines it as {\ttfamily\small .altered}, refuses {\ttfamily\small dlopen}, and returns the interpreter's result ({\ttfamily\small 4/\allowbreak{}4} tests in {\ttfamily\small softspace-\allowbreak{}translate-\allowbreak{}checked-\allowbreak{}aq.\allowbreak{}test.\allowbreak{}ts}; Stage 4A {\ttfamily\small 3fce221} isolated the translate {\ttfamily\small negative\_\allowbreak{}control} to mutate strictly the source built by its own run).
-\item \textbf{Strict Cross-Platform C11 Parity ({\ttfamily\small 2e837da} $\to$ {\ttfamily\small 54b8707}):} Adding guarded {\ttfamily\small \_\allowbreak{}POSIX\_\allowbreak{}C\_\allowbreak{}SOURCE 200809L}, {\ttfamily\small \_\allowbreak{}DEFAULT\_\allowbreak{}SOURCE}, and Apple {\ttfamily\small \_\allowbreak{}DARWIN\_\allowbreak{}C\_\allowbreak{}SOURCE} macros, reporting obtained {\ttfamily\small MAP\_\allowbreak{}NORESERVE} log reservation capacity with a bounded {\ttfamily\small malloc} fallback, and moving {\ttfamily\small \#pragma STDC FP\_\allowbreak{}CONTRACT OFF} to clang-guarded form paired with {\ttfamily\small -ffp-\allowbreak{}contract=off} across compilers brought Linux CI completely green. On macOS (Apple M1, Node {\ttfamily\small v26.13.0}), {\ttfamily\small cd engine \&\& npm test} passes \textbf{{\ttfamily\small 435/\allowbreak{}435} tests ({\ttfamily\small 0} fail, {\ttfamily\small 0} skipped)}. On GitHub Actions {\ttfamily\small ubuntu-\allowbreak{}latest} (run \textbf{{\ttfamily\small 49274806469}} at {\ttfamily\small 54b8707}) and in a clean Ubuntu 26.04.1 aarch64 VM ({\ttfamily\small gcc 15.2.0}, {\ttfamily\small clang 21.1.8}, {\ttfamily\small glibc 2.43}, Node {\ttfamily\small v22.24.0}), \textbf{{\ttfamily\small 390} tests run with {\ttfamily\small 385} passing, {\ttfamily\small 0} failing, and {\ttfamily\small 5} skipped by host capability} ({\ttfamily\small 3} requiring Apple Metal and {\ttfamily\small 2} written-out C round-trips requiring Homebrew/custom LLVM clang paths), with {\ttfamily\small make lib STRICT=1} passing under both gcc and clang.
+\item \textbf{Content-Bound Translation Checks ({\ttfamily\small softspaceRunTranslate.\allowbreak{}ts}):} Compiled native translations store the SHA-256 digest of the verified shared library inside their {\ttfamily\small .checked} marker rather than a bare timestamp. If a library's bytes change after verification, the loader quarantines it as {\ttfamily\small .altered}, refuses {\ttfamily\small dlopen}, and returns the interpreter's result.
+\item \textbf{Strict Cross-Platform C11 Parity:} Guarded POSIX and Darwin feature macros, bounded fallback sizing for {\ttfamily\small MAP\_\allowbreak{}NORESERVE} log reservations, and explicit {\ttfamily\small -ffp-\allowbreak{}contract=off} compilation ensure bit-exact cross-platform parity under both Clang on Apple Silicon and GCC/Clang on Linux ({\ttfamily\small make lib STRICT=1} and the full engine verification suite pass with zero failures across both platforms).
 \end{itemize}
 
-\subsection{Sub-Microsecond Incremental Seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, Kyle Schwenn {\ttfamily\small c40ae01})}
+\subsection[Sub-Microsecond Incremental Seal (Kyle Schwenn)]{Sub-Microsecond Incremental Seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, Kyle Schwenn)}
 Ordered cryptographic hash chains create an acute bottleneck on large mutable vaults: changing a single byte inside a {\ttfamily\small 64 MB} Pass-H vault forces a full chain recomputation across every subsequent carrier ({\ttfamily\small 0.198} to {\ttfamily\small 0.205 s} on Apple M1; {\ttfamily\small 0.348 s} on reference x86 hardware) and emits a dense {\ttfamily\small 153,391,696 B} ({\ttfamily\small 153.4 MB}) patch.
 
-In Section 11 of {\ttfamily\small include/\allowbreak{}softspace\_\allowbreak{}universal\_\allowbreak{}substrate.\allowbreak{}h} and {\ttfamily\small native/\allowbreak{}softspace\_\allowbreak{}universal\_\allowbreak{}substrate.\allowbreak{}c} (commit {\ttfamily\small c40ae01} by Kyle Schwenn, merged at {\ttfamily\small 564179e}, mirrored byte-for-byte in TypeScript as {\ttfamily\small SoftspaceSealVault} in {\ttfamily\small engine/\allowbreak{}src/\allowbreak{}softspaceIncrementalSeal.\allowbreak{}ts}), \textbf{{\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*}} keeps the exact Pass-H {\ttfamily\small SsCarrier16} layout and inline {\ttfamily\small MAC32} carrier authentication intact while replacing the ordered SipHash chain with a keyed, position-bound additive {\ttfamily\small 128}-bit digest across two independent 64-bit lanes ({\ttfamily\small SsDigest128 \{ lo, hi \}}):
+In Section 11 of {\ttfamily\small include/\allowbreak{}softspace\_\allowbreak{}universal\_\allowbreak{}substrate.\allowbreak{}h} and {\ttfamily\small native/\allowbreak{}softspace\_\allowbreak{}universal\_\allowbreak{}substrate.\allowbreak{}c} (authored by Kyle Schwenn and mirrored byte-for-byte in TypeScript as {\ttfamily\small SoftspaceSealVault} in {\ttfamily\small engine/\allowbreak{}src/\allowbreak{}softspace\allowbreak{}Incremental\allowbreak{}Seal.\allowbreak{}ts}), \textbf{{\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*}} keeps the exact Pass-H {\ttfamily\small SsCarrier16} layout and inline {\ttfamily\small MAC32} carrier authentication intact while replacing the ordered SipHash chain with a keyed, position-bound additive {\ttfamily\small 128}-bit digest across two independent 64-bit lanes ({\ttfamily\small SsDigest128 \{ lo, hi \}}):
 
 \[D = \sum_{i=0}^{N-1} \mathrm{PRF}_k\!\left(i,\, \text{carrier}_i\right) \pmod{2^{64} \times 2^{64}}\]
 Each carrier keeps a vault {\ttfamily\small carrier\_\allowbreak{}key} fixed across epochs, while a four-carrier header ({\ttfamily\small header[4]}) seals {\ttfamily\small (D, nbytes, domain, epoch)} under a 128-bit vault key. Changing carrier $i$ from $c_i$ to $c_i'$ updates the macrostate digest in constant time by one subtraction and one addition per lane:
@@ -341,16 +382,16 @@ Because addition and subtraction form an exact inverse pair, storing only the ch
 \textbf{Operation ({\ttfamily\small 64 MB} Vault, {\ttfamily\small make seal-\allowbreak{}test})} & \textbf{Ordered Pass-H Chain ({\ttfamily\small ss\_\allowbreak{}vault\_\allowbreak{}*})} & \textbf{Incremental Seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*})} & \textbf{Verified Change} \\
 \midrule
 Correctness \& TS Parity & {\ttfamily\small ss\_\allowbreak{}vault\_\allowbreak{}*} unchanged & \textbf{{\ttfamily\small 258/\allowbreak{}258} C11 checks ({\ttfamily\small 0} fail)} + byte-exact TS vectors & macOS clang, Linux gcc \& clang \\
-1-Byte Commit ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}commit\_\allowbreak{}range}, Apple M1) & {\ttfamily\small 0.198--0.199 s} ({\ttfamily\small 0.205 s} cold; {\ttfamily\small 0.348 s} ref) & \textbf{{\ttfamily\small 330--333 ns}} ({\ttfamily\small 325 ns} min; {\ttfamily\small 772 ns} ref) & \textbf{{\ttfamily\small \textasciitilde{}600,000x} faster} ($O(\text{changed})$) \\
+1-Byte Commit ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}commit\_\allowbreak{}range}, Apple M1) & {\ttfamily\small 0.198–0.199 s} ({\ttfamily\small 0.205 s} cold; {\ttfamily\small 0.348 s} ref) & \textbf{{\ttfamily\small 330–333 ns}} ({\ttfamily\small 325 ns} min; {\ttfamily\small 772 ns} ref) & \textbf{{\ttfamily\small \textasciitilde{}600,000x} faster} ($O(\text{changed})$) \\
 1-Byte Commit (whole-buffer scan, Apple M1) & {\ttfamily\small 0.198 s} & \textbf{{\ttfamily\small 0.033 s}} & {\ttfamily\small 6.0x} faster \\
-Exact 1-Byte Undo / Redo ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}patch\_\allowbreak{}toggle}) & full chain replay & \textbf{{\ttfamily\small 414--421 ns}} & bit-exact seal restoration \\
+Exact 1-Byte Undo / Redo ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}patch\_\allowbreak{}toggle}) & full chain replay & \textbf{{\ttfamily\small 414–421 ns}} & bit-exact seal restoration \\
 Sparse Involutory Patch Size (1-Byte Edit) & {\ttfamily\small 153,391,696 B} ({\ttfamily\small 153.4 MB}) & \textbf{{\ttfamily\small 224 B}} & \textbf{{\ttfamily\small 684,784x} smaller} \\
-Initial Full Seal ({\ttfamily\small 64 MB}, single-thread vs OpenMP) & {\ttfamily\small 0.100 s} ({\ttfamily\small 669 MB/\allowbreak{}s} M1; {\ttfamily\small 374 MB/\allowbreak{}s} ref) & {\ttfamily\small 0.296 s} ({\ttfamily\small 227 MB/\allowbreak{}s} 1T M1; {\ttfamily\small 806 MB/\allowbreak{}s} OpenMP ref) & \textasciitilde\{\}2--3x slower 1T; parallelizes linearly \\
+Initial Full Seal ({\ttfamily\small 64 MB}, single-thread vs OpenMP) & {\ttfamily\small 0.100 s} ({\ttfamily\small 669 MB/\allowbreak{}s} M1; {\ttfamily\small 374 MB/\allowbreak{}s} ref) & {\ttfamily\small 0.296 s} ({\ttfamily\small 227 MB/\allowbreak{}s} 1T M1; {\ttfamily\small 806 MB/\allowbreak{}s} OpenMP ref) & $\approx 2\text{--}3\times$ slower 1T; parallelizes linearly \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-We state the single-thread initial-seal trade-off openly beside the commit speedup: computing a position-bound 128-bit PRF per carrier takes roughly {\ttfamily\small 2x} to {\ttfamily\small 3x} longer on a single core during initial bulk sealing ({\ttfamily\small 0.296 s} vs {\ttfamily\small 0.100 s} on Apple M1), yet because terms sum independently across indices, multi-core sealing scales cleanly ({\ttfamily\small 374 $\to$ 806 MB/\allowbreak{}s} with OpenMP in {\ttfamily\small c40ae01}), and every live incremental commit, overlay write, operator graft, and undo drops into the hundreds of nanoseconds.
+We state the single-thread initial-seal trade-off openly beside the commit speedup: computing a position-bound 128-bit PRF per carrier takes roughly {\ttfamily\small 2x} to {\ttfamily\small 3x} longer on a single core during initial bulk sealing ({\ttfamily\small 0.296 s} vs {\ttfamily\small 0.100 s} on Apple M1), yet because terms sum independently across indices, multi-core sealing scales cleanly ({\ttfamily\small 374} to {\ttfamily\small 806\,MB/s} under OpenMP), and every live incremental commit, overlay write, operator graft, and undo drops into the hundreds of nanoseconds.
 
 \begin{figure}[htbp]
 \centering
@@ -487,7 +528,7 @@ We call that equatorial boundary \textbf{Sophia}. In the optical geometry of the
 
 Sophia enforces one strict rule: the Master Tick Oracle owns \textbf{time, cryptographic commitment, and the global pulse}, and keeps all bulk payloads out of its hot path. On every outer tick boundary, Sophia folds at most {\ttfamily\small R $\le$ 64} regional Merkle shard roots (serving our twelve active {\ttfamily\small aquarius} tori with headroom to sixty-four planetary shards) into \textbf{one immutable {\ttfamily\small 160}-byte {\ttfamily\small HWM1-\allowbreak{}ORACLE} pulse}, serializes it once, and publishes it in under {\ttfamily\small 5 ns} through an atomic {\ttfamily\small RCU-\allowbreak{}softspace} pointer flip.
 
-The exact {\ttfamily\small 160}-byte size satisfies three physical and transport bounds together. First, {\ttfamily\small 160 B} equals {\ttfamily\small 10 x Particle16}, aligning to {\ttfamily\small 2.5} 64-byte CPU cache lines with zero heap allocation and zero struct padding ({\ttfamily\small \_\allowbreak{}Static\_\allowbreak{}assert(sizeof(Hwm1OraclePulse) == 160)}). Second, {\ttfamily\small 160 B} sits below the {\ttfamily\small 184}-byte single-packet {\ttfamily\small HTTPC02} ceiling, avoiding IP fragmentation across fiber, cellular, Wi-Fi, and constrained RF links. Third, {\ttfamily\small 160 B} at {\ttfamily\small 60 Hz} consumes {\ttfamily\small 9.6 KB/\allowbreak{}s} per subscriber ({\ttfamily\small 3.2 KB/\allowbreak{}s} at {\ttfamily\small 20 Hz}, or {\ttfamily\small 16--160 B/\allowbreak{}s} over LoRa field bearers), so any node on Earth can hold the unbroken cryptographic history spine from Genesis onward.
+The exact {\ttfamily\small 160}-byte size satisfies three physical and transport bounds together. First, {\ttfamily\small 160 B} equals {\ttfamily\small 10 x Particle16}, aligning to {\ttfamily\small 2.5} 64-byte CPU cache lines with zero heap allocation and zero struct padding ({\ttfamily\small \_\allowbreak{}Static\_\allowbreak{}assert(sizeof(Hwm1OraclePulse) == 160)}). Second, {\ttfamily\small 160 B} sits below the {\ttfamily\small 184}-byte single-packet {\ttfamily\small HTTPC02} ceiling, avoiding IP fragmentation across fiber, cellular, Wi-Fi, and constrained RF links. Third, {\ttfamily\small 160 B} at {\ttfamily\small 60 Hz} consumes {\ttfamily\small 9.6 KB/\allowbreak{}s} per subscriber ({\ttfamily\small 3.2 KB/\allowbreak{}s} at {\ttfamily\small 20 Hz}, or {\ttfamily\small 16–160 B/\allowbreak{}s} over LoRa field bearers), so any node on Earth can hold the unbroken cryptographic history spine from Genesis onward.
 
 \begin{table}[htbp]
 \centering
@@ -592,7 +633,7 @@ Plato maps the \textbf{{\ttfamily\small aquarius} 12-Torus Federation Ring} onto
 
 \textbf{Tier 3: Edge Receiver Leaves (Inner {\ttfamily\small softerspace} Vessels).} Each browser or local computer runs its local physics, optics, and harmonic standing wave tickless at hardware speed, and calm leaves ({\ttfamily\small N3a = 0}) send {\ttfamily\small 0 B} upstream.
 
-When a person performs an off-boundary action, the leaf airlock emits a signed \textbf{Intent} ({\ttfamily\small 48--160 B}, with an optional {\ttfamily\small 20 B} relational {\ttfamily\small Da'at} separator frame) rather than mutated global state. Before transmitting, the leaf checks its own local {\ttfamily\small dm\_\allowbreak{}bucket} allowance and previews the intent inside a local {\ttfamily\small N5} pocket. If the next authoritative {\ttfamily\small 160}-byte pulse reorders or rejects the intent, the {\ttfamily\small N5} pocket unfolds in $O(1)$ ({\ttfamily\small restore\_\allowbreak{}abs\_\allowbreak{}err == 0.0}) and replays cleanly from the authoritative root.
+When a person performs an off-boundary action, the leaf airlock emits a signed \textbf{Intent} ({\ttfamily\small 48–160 B}, with an optional {\ttfamily\small 20 B} relational {\ttfamily\small Da'at} separator frame) rather than mutated global state. Before transmitting, the leaf checks its own local {\ttfamily\small dm\_\allowbreak{}bucket} allowance and previews the intent inside a local {\ttfamily\small N5} pocket. If the next authoritative {\ttfamily\small 160}-byte pulse reorders or rejects the intent, the {\ttfamily\small N5} pocket unfolds in $O(1)$ ({\ttfamily\small restore\_\allowbreak{}abs\_\allowbreak{}err == 0.0}) and replays cleanly from the authoritative root.
 
 \textbf{Tier 2: Cell Relays ({\ttfamily\small dm\_\allowbreak{}cell\_\allowbreak{}relay}).} Incoming leaf intents traverse a four-stage \textbf{Cheap-Ladder} that rejects hostile packets in nanoseconds before touching honest quotas:
 
@@ -636,7 +677,7 @@ Every invocation compiles the C11 binary fresh and executes all five siege rungs
 \textbf{Siege Rung} & \textbf{Adversarial Scenario Tested} & \textbf{Observed Silicon Result ({\ttfamily\small oracle\_\allowbreak{}federation.\allowbreak{}c})} \\
 \midrule
 \textbf{Rung 1: Wire \& PQ TESLA} & Exact {\ttfamily\small 160 B} struct layout ({\ttfamily\small \_\allowbreak{}Static\_\allowbreak{}assert}), {\ttfamily\small Particle16} 1-bit flips, every single bit across all {\ttfamily\small 160 B} of {\ttfamily\small HWM1-\allowbreak{}ORACLE}, delayed {\ttfamily\small dk\_\allowbreak{}chain} TESLA disclosure ($K_1$ verifying tick {\ttfamily\small 1} against $K_0$), and 25\% rollover flag & {\ttfamily\small pulse\_\allowbreak{}bytes = 160} $\cdot$ {\ttfamily\small pack\_\allowbreak{}unpack\_\allowbreak{}exact = 1} $\cdot$ \textbf{{\ttfamily\small 128/\allowbreak{}128}} {\ttfamily\small Particle16} tamper caught $\cdot$ \textbf{{\ttfamily\small 1,280/\allowbreak{}1,280}} every-bit {\ttfamily\small HWM1-\allowbreak{}ORACLE} tamper caught $\cdot$ {\ttfamily\small dk\_\allowbreak{}chain\_\allowbreak{}tesla\_\allowbreak{}verified = 1} $\cdot$ {\ttfamily\small rollover\_\allowbreak{}lead\_\allowbreak{}ok = 1} \\
-\textbf{Rung 2: {\ttfamily\small 100,000}-Intent Flood} & {\ttfamily\small 100,000} mixed packets ({\ttfamily\small 20,000} unattributed forgers with stale generations or bad tags, {\ttfamily\small 4,987} replays, {\ttfamily\small 10,000} {\ttfamily\small P3} load, {\ttfamily\small 65,013} honest {\ttfamily\small P1} intents across {\ttfamily\small 256} entities) + 5-sample warm median Oracle 64-shard {\ttfamily\small SSZ2} fold & \textbf{{\ttfamily\small 20,000} forgers rejected} with \textbf{{\ttfamily\small 0} honest tokens burned} $\cdot$ {\ttfamily\small 4,987} replays rejected $\cdot$ {\ttfamily\small 10,000} {\ttfamily\small P3} shed $\cdot$ {\ttfamily\small 65,013} honest coalesced to {\ttfamily\small 256} entities $\cdot$ {\ttfamily\small P1} primary ({\ttfamily\small 512}) \& bounded overflow ({\ttfamily\small 4,096}) isolated $\cdot$ \textbf{{\ttfamily\small 42--44 $\mu$s}} median fold ({\ttfamily\small < 50 $\mu$s} gate) \\
+\textbf{Rung 2: {\ttfamily\small 100,000}-Intent Flood} & {\ttfamily\small 100,000} mixed packets ({\ttfamily\small 20,000} unattributed forgers with stale generations or bad tags, {\ttfamily\small 4,987} replays, {\ttfamily\small 10,000} {\ttfamily\small P3} load, {\ttfamily\small 65,013} honest {\ttfamily\small P1} intents across {\ttfamily\small 256} entities) + 5-sample warm median Oracle 64-shard {\ttfamily\small SSZ2} fold & \textbf{{\ttfamily\small 20,000} forgers rejected} with \textbf{{\ttfamily\small 0} honest tokens burned} $\cdot$ {\ttfamily\small 4,987} replays rejected $\cdot$ {\ttfamily\small 10,000} {\ttfamily\small P3} shed $\cdot$ {\ttfamily\small 65,013} honest coalesced to {\ttfamily\small 256} entities $\cdot$ {\ttfamily\small P1} primary ({\ttfamily\small 512}) \& bounded overflow ({\ttfamily\small 4,096}) isolated $\cdot$ \textbf{{\ttfamily\small 42–44 $\mu$s}} median fold ({\ttfamily\small < 50 $\mu$s} gate) \\
 \textbf{Rung 3: Loss, {\ttfamily\small EXT} Resync \& Rogue Relays} & {\ttfamily\small 15\%} broadcast drop rate across {\ttfamily\small 100} ticks, {\ttfamily\small 32,767}-frame {\ttfamily\small EXT} epoch jump with Oracle incarnation restart ({\ttfamily\small 1 $\to$ 2}), compromised relay forging {\ttfamily\small world\_\allowbreak{}state\_\allowbreak{}root} with valid {\ttfamily\small fast\_\allowbreak{}hop\_\allowbreak{}mac128}, and single-writer double-sign & \textbf{{\ttfamily\small 71} pulses recovered} across {\ttfamily\small 15\%} loss $\cdot$ {\ttfamily\small 32,767}-frame {\ttfamily\small EXT} resync \& old-incarnation replay block passed $\cdot$ rogue relay forged beacon \textbf{rejected} by leaf {\ttfamily\small dk\_\allowbreak{}chain} $\cdot$ single-writer equivocation caught \\
 \textbf{Rung 4: {\ttfamily\small 10,000}-Tick 12-Torus World \& Rewind} & {\ttfamily\small 8,000} Mode-0 inline reversible ticks + {\ttfamily\small 2,000} Mode-1 dense regional delta ticks across {\ttfamily\small 12} {\ttfamily\small aquarius} tori with $\mathbb{Z}_M \times \mathbb{Z}_M$ orbits ($M = 1,474,560,000$), AOI receiver watching {\ttfamily\small 3} tori, full rewind {\ttfamily\small 10,000 $\to$ 5,000 $\to$ 0} & \textbf{{\ttfamily\small 119,001} calm region skips ({\ttfamily\small 0 B})} $\cdot$ {\ttfamily\small 7,992 B} total AOI pull $\cdot$ \textbf{{\ttfamily\small state\_\allowbreak{}mismatch = 0}} $\cdot$ midpoint tick {\ttfamily\small 5,000} exact ({\ttfamily\small 1}) $\cdot$ Genesis \textbf{{\ttfamily\small restore\_\allowbreak{}abs\_\allowbreak{}err = 0}} \\
 \textbf{Rung 5: Sophia QRNG to Echoing Tick} & Cold bootstrap with exogenous quantum words $\to$ 64-tick saturation hysteresis lock $\to$ autonomous internal echoing ticks $\to$ sparse 2-torus {\ttfamily\small negative\_\allowbreak{}control} $\to$ full rewind across handoff boundary & Saturation locked at \textbf{tick {\ttfamily\small 104}} $\cdot$ {\ttfamily\small > 100} autonomous echo ticks with \textbf{{\ttfamily\small 0} external QRNG calls post-lock} $\cdot$ {\ttfamily\small > 7.5} bits/byte phase entropy $\cdot$ sparse NC stayed in bootstrap $\cdot$ \textbf{{\ttfamily\small rewind\_\allowbreak{}across\_\allowbreak{}handoff\_\allowbreak{}err = 0}} \\
@@ -669,11 +710,11 @@ Particles advect against the \textbf{exact analytical thick-walled vessel frustu
 
 Tipping the tumbler raises water up the inner wall, curls it over the bevelled lip, arcs it onto the studio table at $y = 0$, and spreads it into a reflective puddle. Meanwhile, a {\ttfamily\small 360}-frame quantized reversible ring ({\ttfamily\small Uint16Array} coordinates plus tilt and lift) holds six continuous seconds of history in RAM, so scrolling up or typing {\ttfamily\small reverse} runs {\ttfamily\small rewindSteps()} backward along the ring to lift every molecule off the table back over the rim into the standing vessel.
 
-\subsection{Pure-{\ttfamily\small softspace} C11 \& WASM-SIMD128 Analytical Optical Raytracer ({\ttfamily\small softspace\_\allowbreak{}optics\_\allowbreak{}wasm.\allowbreak{}c})}
+\subsection[Pure-softspace C11 and WASM-SIMD128 Optical Raytracer]{Pure-{\ttfamily\small softspace} C11 \& WASM-SIMD128 Analytical Optical Raytracer ({\ttfamily\small softspace\_\allowbreak{}optics\_\allowbreak{}wasm.\allowbreak{}c})}
 Delegating optical rendering to opaque GPU driver stacks breaks the unity of {\ttfamily\small softspace}. Plato's boundary renderer ({\ttfamily\small native/\allowbreak{}softspace\_\allowbreak{}optics\_\allowbreak{}wasm.\allowbreak{}c}, compiling identically into native {\ttfamily\small libaquarius.\allowbreak{}dylib} and freestanding {\ttfamily\small softspace\_\allowbreak{}optics.\allowbreak{}wasm} at {\ttfamily\small 112,847 B}, SHA-256 {\ttfamily\small 506bf252b4d3d376\allowbreak{}37f91ae71d621407\allowbreak{}dd0d7b30c4f7e406\allowbreak{}044998f94c30aeac}, with {\ttfamily\small -nostdlib}, {\ttfamily\small 0} external imports, {\ttfamily\small 0} libc, {\ttfamily\small 0} libm, and {\ttfamily\small 0} WebGL/GPU offload) executes analytical raytracing straight across parallel WebAssembly SIMD128 worker lanes:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
-\item \textbf{Five-Piece Analytical Revolved Vessel:} Outer wall, inner wall, flat outer base, flat inner floor, and rounded toroidal rim bevel resolve against the exact meridional SDF ({\ttfamily\small max |sdf| = 3.3e-\allowbreak{}6}, {\ttfamily\small max normal residual = 1.3e-\allowbreak{}4} over {\ttfamily\small 12,070} audited hits). Rays traverse all four optical interfaces (air {\ttfamily\small 1.0}, soda-lime glass {\ttfamily\small 1.50}, interior fluid {\ttfamily\small 1.333--2.42}, glass, air) with exact Snell refraction, unpolarized Fresnel reflectance, and total internal reflection.
+\item \textbf{Five-Piece Analytical Revolved Vessel:} Outer wall, inner wall, flat outer base, flat inner floor, and rounded toroidal rim bevel resolve against the exact meridional SDF ({\ttfamily\small max |sdf| = 3.3e-\allowbreak{}6}, {\ttfamily\small max normal residual = 1.3e-\allowbreak{}4} over {\ttfamily\small 12,070} audited hits). Rays traverse all four optical interfaces (air {\ttfamily\small 1.0}, soda-lime glass {\ttfamily\small 1.50}, interior fluid {\ttfamily\small 1.333–2.42}, glass, air) with exact Snell refraction, unpolarized Fresnel reflectance, and total internal reflection.
 \item \textbf{Full-Contact Wet Meniscus \& Contained Free Surface:} Interior liquid forms a {\ttfamily\small 40 x 40} free-surface heightfield with capillary wetting along the inner glass wall and three footprint-filtered micro-wave octaves. At wet wall contact, the refractive pair switches from {\ttfamily\small 1.50 /\allowbreak{} 1.00} (dry glass) to {\ttfamily\small 1.50 /\allowbreak{} n\_\allowbreak{}fluid} (wet contact), reproducing real glassware optics.
 \item \textbf{Equal-Flux Chromatic Photon Map \& Circular {\ttfamily\small \#000000} Aperture:} A {\ttfamily\small 128 x 128} four-channel photon map casts wavelength-separated caustics onto a satin plinth inside one circular aperture whose exterior reaches exact {\ttfamily\small \#000000} ({\ttfamily\small cornerSum = 0}, zero lit exterior or border pixels).
 \item \textbf{Sovereign Stillness Lens Coupling:} At rest ({\ttfamily\small mode 0}), the raytracer renders the crystalline lens driven directly by the Monad's crystal habit (symmetry order, ring count, chirality, facet sharpness, phase angle, dispersion index) and optical evolution state.
@@ -738,7 +779,7 @@ Each space derives its controls directly from its geometry with zero tooltips or
 \end{table}
 
 \subsection{BudMax {\ttfamily\small v0.5.8-\allowbreak{}a-\allowbreak{}dot} Unfolding Geometry and Unconstrained Generative Typography}
-Version 2.0.0 described an early single-stroke {\ttfamily\small STROKE\_\allowbreak{}MAP} polyline renderer. Version 3.0.0 replaces that prototype completely with the live \textbf{{\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot}} vector polygon type system ({\ttfamily\small computer/\allowbreak{}src/\allowbreak{}client/\allowbreak{}plato/\allowbreak{}budmaxData.\allowbreak{}ts}) and a continuous geometric synthesis engine ({\ttfamily\small computer/\allowbreak{}src/\allowbreak{}client/\allowbreak{}plato/\allowbreak{}glyphs.\allowbreak{}ts}).
+Version 2.0.0 described an early single-stroke {\ttfamily\small STROKE\_\allowbreak{}MAP} polyline renderer. Version 3.1.0 replaces that prototype completely with the live \textbf{{\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot}} vector polygon type system ({\ttfamily\small computer/\allowbreak{}src/\allowbreak{}client/\allowbreak{}plato/\allowbreak{}budmaxData.\allowbreak{}ts}) and a continuous geometric synthesis engine ({\ttfamily\small computer/\allowbreak{}src/\allowbreak{}client/\allowbreak{}plato/\allowbreak{}glyphs.\allowbreak{}ts}).
 
 The base BudMax cut holds \textbf{{\ttfamily\small 95} glyphs} ({\ttfamily\small 0x20} through {\ttfamily\small 0x7E}), \textbf{{\ttfamily\small 143} closed straight-line {\ttfamily\small M}/{\ttfamily\small L}/{\ttfamily\small Z} polygonal contours} with zero curves, and \textbf{{\ttfamily\small 1,462} vertices} laid out on a \textbf{{\ttfamily\small 96 x 120}} architectural grid with \textbf{{\ttfamily\small 132}-unit} line height ({\ttfamily\small capTop = 14}, {\ttfamily\small capBottom = 106}, {\ttfamily\small xTop = 41}, cap stroke {\ttfamily\small 9.388}, lowercase stroke {\ttfamily\small 8.6}, plus {\ttfamily\small 12} optical kerning pairs). Every outer and inner bevel obeys the exact $0^\circ / 45^\circ / 90^\circ$ octagonal parallel-offset chamfer constant:
 
@@ -756,10 +797,11 @@ BudMax is the opening cut, never a fixed cage. {\ttfamily\small GlyphMorph} in {
 \item \textbf{{\ttfamily\small invented}}: complete letterforms re-synthesized on an $n$-fold direction lattice seeded by {\ttfamily\small scriptSeed} or the crystal's live {\ttfamily\small symmetryOrder} ({\ttfamily\small 3..16}).
 \end{itemize}
 
-Continuous controls ({\ttfamily\small chamferMorph} in {\ttfamily\small [-1, 1]}, {\ttfamily\small curvature} in {\ttfamily\small [0, 1]}, {\ttfamily\small scriptSeed}) and texture/weight/slant habits project from the living crystal via {\ttfamily\small textStyleFromCrystalHabit()}. Spoken or typed directives parsed in {\ttfamily\small compiler.\allowbreak{}ts} ({\ttfamily\small "write in calligraphy"}, {\ttfamily\small "copperplate"}, {\ttfamily\small "invent a script"}, {\ttfamily\small "sharper geometry"}, {\ttfamily\small "budmax"}, and near phrasings) blend smoothly between forms over \textbf{{\ttfamily\small 900 ms}}, verified across {\ttfamily\small tests/\allowbreak{}undivided.\allowbreak{}test.\allowbreak{}ts} and headless Brave captures ({\ttfamily\small smoke-*-calligraphy.\allowbreak{}png}, {\ttfamily\small smoke-*-morph.\allowbreak{}png}).
+Continuous controls ({\ttfamily\small chamferMorph} in {\ttfamily\small [-1, 1]}, {\ttfamily\small curvature} in {\ttfamily\small [0, 1]}, {\ttfamily\small scriptSeed}) and texture/weight/slant habits project from the living crystal via {\ttfamily\small textStyleFrom\allowbreak{}CrystalHabit()}. Spoken or typed directives parsed in {\ttfamily\small compiler.\allowbreak{}ts} ({\ttfamily\small "write in calligraphy"}, {\ttfamily\small "copperplate"}, {\ttfamily\small "invent a script"}, {\ttfamily\small "sharper geometry"}, {\ttfamily\small "budmax"}, and near phrasings) blend smoothly between forms over \textbf{{\ttfamily\small 900 ms}}, verified across {\ttfamily\small tests/\allowbreak{}undivided.\allowbreak{}test.\allowbreak{}ts} and headless Brave captures (verified in headless browser captures).
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.76, line cap=round, line join=round]
   % Left panel: 96 x 120 Architectural Grid & Octagonal Chamfer Geometry
   \draw[black!18, line width=0.3pt, step=0.4] (-5.6,-2.4) grid (-1.6,2.4);
@@ -818,6 +860,7 @@ Continuous controls ({\ttfamily\small chamferMorph} in {\ttfamily\small [-1, 1]}
   \draw[black!75, line width=0.6pt] (4.08,-2.40) rectangle (6.15,-1.48);
   \node[font=\ttfamily\tiny, align=center] at (5.115,-1.94) {\textbf{invented}\\$n$-fold crystal};
 \end{tikzpicture}
+}
 \caption{\textbf{Plate VI.} BudMax \texttt{v0.5.8-a-dot} pure polygonal unfolding geometry on the \texttt{96$\times$120} architectural grid (exact octagonal parallel-offset chamfer constant $\Delta c = w(2-\sqrt{2})$, conjugate inner bevel unfolding $\sqrt{2}-1 \to 1.0$) and the seven-stage \texttt{GlyphMorph} synthesis layer generating six continuous unconstrained forms over \texttt{900 ms} transitions.}
 \end{figure}
 
@@ -856,18 +899,18 @@ All seven parametric part families were independently audited in \textbf{Blender
 
 \begin{table}[htbp]
 \centering
-\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}l >{\raggedright\arraybackslash}l >{\raggedright\arraybackslash}l r c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.19\linewidth} r@{}}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}l l l r >{\raggedright\arraybackslash}X r@{}}
 \toprule
-\textbf{Part Family} & \textbf{Material} & \textbf{Bounding Box (mm)} & \textbf{STL Triangles} & \textbf{Genus} & \textbf{STEP Surfaces} & \textbf{Blender 5.2.3 LTS Audit} & \textbf{WASM Render} \\
+\textbf{Part Family} & \textbf{Material} & \textbf{Box (mm)} & \textbf{Tri / $g$} & \textbf{STEP Surfaces (Blender 5.2.3: 0 defects)} & \textbf{WASM} \\
 \midrule
-{\ttfamily\small flexure\_\allowbreak{}stage} & {\ttfamily\small Ti-\allowbreak{}6Al-\allowbreak{}4V} & {\ttfamily\small 136 x 66 x 25.73} & {\ttfamily\small 204} & {\ttfamily\small 4} & {\ttfamily\small 22} planes & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 18.8 ms} \\
-{\ttfamily\small bracket} & {\ttfamily\small Al-\allowbreak{}7075} & {\ttfamily\small 80 x 50 x 6} & {\ttfamily\small 1,368} & {\ttfamily\small 5} & {\ttfamily\small 8} planes, {\ttfamily\small 6} cylinders & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 16.6 ms} \\
-{\ttfamily\small housing} & {\ttfamily\small SS-\allowbreak{}316L} & {\ttfamily\small 60 x 60 x 40} & {\ttfamily\small 768} & {\ttfamily\small 1} & {\ttfamily\small 2} planes, {\ttfamily\small 2} cyl, {\ttfamily\small 2} cones & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 21.3 ms} \\
-{\ttfamily\small vessel} & {\ttfamily\small Ti-\allowbreak{}6Al-\allowbreak{}4V} & {\ttfamily\small 80 x 80 x 120} & {\ttfamily\small 768} & {\ttfamily\small 0} & {\ttfamily\small 3} planes, {\ttfamily\small 2} cyl, {\ttfamily\small 2} cones & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 18.9 ms} \\
-{\ttfamily\small lens} & {\ttfamily\small Sapphire} & {\ttfamily\small 25.4 x 25.4 x 3.08} & {\ttfamily\small 3,072} & {\ttfamily\small 0} & {\ttfamily\small 1} cyl, {\ttfamily\small 2} spheres & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 11.3 ms} \\
-{\ttfamily\small impeller} & {\ttfamily\small Ti-\allowbreak{}6Al-\allowbreak{}4V} & {\ttfamily\small 80 x 80 x 20} & {\ttfamily\small 640} & {\ttfamily\small 1} & {\ttfamily\small 26} planes, {\ttfamily\small 9} cylinders & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 26.5 ms} \\
-{\ttfamily\small heat\_\allowbreak{}exchanger} & {\ttfamily\small Al-\allowbreak{}7075} & {\ttfamily\small 60 x 60 x 60} & {\ttfamily\small 768} & {\ttfamily\small 1} & {\ttfamily\small 50} planes, {\ttfamily\small 17} cylinders & {\ttfamily\small closed\_\allowbreak{}manifold = true} ({\ttfamily\small 0} defects) & {\ttfamily\small 39.8 ms} \\
+{\ttfamily flexure\_stage} & {\ttfamily Ti-6Al-4V} & {\ttfamily 136$\times$66$\times$25.7} & {\ttfamily 204 / 4} & 22 planes; closed manifold & 18.8\,ms \\
+{\ttfamily bracket} & {\ttfamily Al-7075} & {\ttfamily 80$\times$50$\times$6} & {\ttfamily 1,368 / 5} & 8 planes, 6 cyl; closed manifold & 16.6\,ms \\
+{\ttfamily housing} & {\ttfamily SS-316L} & {\ttfamily 60$\times$60$\times$40} & {\ttfamily 768 / 1} & 2 planes, 2 cyl, 2 cones; closed manifold & 21.3\,ms \\
+{\ttfamily vessel} & {\ttfamily Ti-6Al-4V} & {\ttfamily 80$\times$80$\times$120} & {\ttfamily 768 / 0} & 3 planes, 2 cyl, 2 cones; closed manifold & 18.9\,ms \\
+{\ttfamily lens} & {\ttfamily Sapphire} & {\ttfamily 25.4$\times$25.4$\times$3.1} & {\ttfamily 3,072 / 0} & 1 cyl, 2 spheres; closed manifold & 11.3\,ms \\
+{\ttfamily impeller} & {\ttfamily Ti-6Al-4V} & {\ttfamily 80$\times$80$\times$20} & {\ttfamily 640 / 1} & 26 planes, 9 cyl; closed manifold & 26.5\,ms \\
+{\ttfamily heat\_exchanger} & {\ttfamily Al-7075} & {\ttfamily 60$\times$60$\times$60} & {\ttfamily 768 / 1} & 50 planes, 17 cyl; closed manifold & 39.8\,ms \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -876,6 +919,7 @@ Across all seven families, Blender measured {\ttfamily\small non\_\allowbreak{}m
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.82, line cap=round, line join=round]
   % Outer frame (136 x 66 mm scaled 1:20 -> 6.8 x 3.3 cm)
   \draw[black!90, line width=1.0pt] (-3.4,-1.65) rectangle (3.4,1.65);
@@ -911,18 +955,19 @@ Across all seven families, Blender measured {\ttfamily\small non\_\allowbreak{}m
   \draw[black!65, line width=0.5pt, ->] (0,-2.35) -- (1.65,-2.85);
   \draw[black!65, line width=0.5pt, ->] (0,-2.35) -- (4.925,-2.85);
 \end{tikzpicture}
+}
 \caption{\textbf{Plate V.} Undivided Analytic Field homologation cutaway schematic of the \texttt{Ti-6Al-4V} four-leaf compliant flexure stage (\texttt{136$\times$66$\times$25.73 mm}, \texttt{1.03 mm} leaf thickness, genus \texttt{4}) and its four synchronized single-utterance projections resolved in \texttt{6.38 ms} warm median with \texttt{0} remote model calls.}
 \end{figure}
 
 \section{Live Operator Genesis and the Undivided Cavity Substrate}
-A fixed operator catalog is a finite library, not a living computational instrument. Version 3.0.0 adds two silicon-verified pillars that prove Plato can synthesize unseen operators outside its catalog and unify reversible cryptography, discrete algebraic topology, and continuous vortex mechanics inside one mode-free C11 binary.
+A fixed operator catalog is a finite library, not a living computational instrument. Version 3.1.0 adds two silicon-verified pillars that prove Plato can synthesize unseen operators outside its catalog and unify reversible cryptography, discrete algebraic topology, and continuous vortex mechanics inside one mode-free C11 binary.
 
-\subsection{Live Operator Genesis ({\ttfamily\small operatorGenesis.\allowbreak{}ts}, Commit {\ttfamily\small b468d09})}
+\subsection{Live Operator Genesis ({\ttfamily\small operatorGenesis.\allowbreak{}ts})}
 {\ttfamily\small engine/\allowbreak{}src/\allowbreak{}operatorGenesis.\allowbreak{}ts} takes an external specification on the {\ttfamily\small 8 x uint32} ({\ttfamily\small 256}-bit) $\mathbb{K}$-basis slab ({\ttfamily\small void op(uint32\_\allowbreak{}t k[8])}) that does not exist anywhere in the {\ttfamily\small 350}-operator founding crystal, synthesizes working C11 source with zero remote model calls, verifies it through three independent silicon checks, and grafts it incrementally into the crystal's {\ttfamily\small SoftspaceSealVault}.
 
 The synthesizer never reads the oracle's source text. It draws reference vectors from the specification and drives an adaptive recursive branching controller with four discrete decisions (\textbf{{\ttfamily\small Stop}}, \textbf{{\ttfamily\small Retry}}, \textbf{{\ttfamily\small Deepen}}, and \textbf{{\ttfamily\small Split}}) across {\ttfamily\small 12} parametric word-law stage families using exact per-family solvers. Family preference weights live in one shared 64-bit {\ttfamily\small N2} word inside an {\ttfamily\small N5} root ({\ttfamily\small softspaceUniversal.\allowbreak{}ts}), and every trial hypothesis runs inside its own isolated {\ttfamily\small N5} XOR pocket. A failing pocket closes with {\ttfamily\small 0} leaked bits verified carrier-by-carrier against the root; a verified pocket commits its weight update so later specifications try successful families first.
 
-Five out-of-distribution specifications outside the {\ttfamily\small 350}-operator catalog passed end-to-end ({\ttfamily\small 19/\allowbreak{}19} tests in {\ttfamily\small engine/\allowbreak{}tests/\allowbreak{}operator-\allowbreak{}genesis.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily\small CERTIFICATION.\allowbreak{}json}):
+Five out-of-distribution specifications outside the {\ttfamily\small 350}-operator catalog passed end-to-end across strict C11 compilation, differential verification, resident execution, and vault grafting:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{{\ttfamily\small threefish256-\allowbreak{}round0}} (64-bit ARX MIX + permutation lowered to {\ttfamily\small uint32} words)
@@ -943,7 +988,7 @@ Every one of those five synthesized operators cleared the complete four-gate sil
 
 Four explicit {\ttfamily\small negative\_\allowbreak{}control} tests prove fail-closed discipline: mutating a single rotation constant from {\ttfamily\small 14} to {\ttfamily\small 15} compiles cleanly and is refused by the differential verifier; C11 source that produces only a compiler warning is refused by {\ttfamily\small -Werror}; an unverified operator is never grafted into the vault; and a failing {\ttfamily\small Split} sub-branch unfolds the entire pocket with {\ttfamily\small 0} bits leaked. We state the exact scope boundary plainly: {\ttfamily\small operatorGenesis.\allowbreak{}ts} resolves compositions of its {\ttfamily\small 12} parametric word-law families and reports out-of-family specifications as unresolved rather than claiming unconstrained general program synthesis.
 
-\subsection{The {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} Binary, {\ttfamily\small M15}, van Heijst's Aperture, and Reversible {\ttfamily\small SHA-\allowbreak{}256d}}
+\subsection[The Undivided Cavity Substrate, M15, and Reversible SHA-256d]{The {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} Binary, {\ttfamily\small M15}, van Heijst's Aperture, and Reversible {\ttfamily\small SHA-\allowbreak{}256d}}
 To verify that incremental sealing, {\ttfamily\small M15} $W(3,2)$ discrete topology, continuous vortex mechanics, and reversible cryptographic permutations share one physical substrate with zero mode switches, we built and certified the freestanding C11 binary \textbf{{\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate}} ({\ttfamily\small UNDIVIDED-\allowbreak{}CAVITY-\allowbreak{}RECEIPT.\allowbreak{}json}, {\ttfamily\small modes = 0}, {\ttfamily\small all\_\allowbreak{}pass = true}) alongside the companion standalone verifiers \textbf{{\ttfamily\small m15\_\allowbreak{}operativa\_\allowbreak{}engine}} ({\ttfamily\small M15-\allowbreak{}OPERATIVA-\allowbreak{}ENGINE.\allowbreak{}json}) and \textbf{{\ttfamily\small van\_\allowbreak{}heijst\_\allowbreak{}aperture.\allowbreak{}c}} ({\ttfamily\small VAN-\allowbreak{}HEIJST-\allowbreak{}APERTURE.\allowbreak{}json}).
 
 \textbf{Crystal Incremental Graft in One Cavity.} Inside {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate}, a {\ttfamily\small 16,777,216 B} ({\ttfamily\small 16 MiB}) {\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} vault initializes in {\ttfamily\small 120.043 ms}, commits a {\ttfamily\small 156 B} operator graft in \textbf{{\ttfamily\small 4,000 ns}}, undoes in \textbf{{\ttfamily\small 3,000 ns}}, and redoes in \textbf{{\ttfamily\small 2,000 ns}} via a {\ttfamily\small 23}-entry / {\ttfamily\small 928 B} involutory patch ({\ttfamily\small digest\_\allowbreak{}lo = 9f6395197ad63527}, {\ttfamily\small digest\_\allowbreak{}hi = 56e3bc8d19f40e45}). The binary passes full vault verification at epoch {\ttfamily\small 433} after undo and epoch {\ttfamily\small 434} after redo with exact readback.
@@ -959,50 +1004,49 @@ At the cited intermediate case \textbf{$B = 0.9$}, the symplectic lattice integr
 \textbf{Reversible {\ttfamily\small 64}-Round {\ttfamily\small SHA-\allowbreak{}256d} Round Ladder ({\ttfamily\small UNDIVIDED-\allowbreak{}CAVITY-\allowbreak{}RECEIPT.\allowbreak{}json}).} Inside {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate}, all eight 32-bit state registers of {\ttfamily\small SHA-\allowbreak{}256d} step forward and unwind backward across round depths {\ttfamily\small \{8, 16, 24, 32, 64\}} ({\ttfamily\small 16} templates per depth, {\ttfamily\small 14}-bit leading-zero target, {\ttfamily\small 16,384} expected uniform evaluations, {\ttfamily\small 952.78 ms} elapsed). Across every depth including full \textbf{{\ttfamily\small 64} rounds}, backward unwinding returns \textbf{{\ttfamily\small 0} bit errors across all {\ttfamily\small 8} registers} ({\ttfamily\small all\_\allowbreak{}reversible\_\allowbreak{}round\_\allowbreak{}rewinds\_\allowbreak{}zero\_\allowbreak{}err = true}). We report the search comparison affirmatively beside that rewind proof: coupling van Heijst Kutta-release steering into the round ladder yields mean evaluation ratios of {\ttfamily\small \{1.3861, 0.6079, 1.0325, 1.3272, 1.3735\}} across {\ttfamily\small \{8, 16, 24, 32, 64\}} rounds ({\ttfamily\small 12,332.6} rebound vs {\ttfamily\small 8,979.2} baseline at {\ttfamily\small 64} rounds, carry Hamming mean {\ttfamily\small 16.001}), which confirms exact cryptographic diffusion and zero preimage shortcut at full {\ttfamily\small 64}-round depth.
 
 \section{Two-Vessel Cosmology, Returning-Browser Integrity, and Edge-Silicon Verification}
-Version 2.0.0 shipped one bundle across web and local hosts. Real-world deployment across returning browsers and local workspaces exposed a deeper distinction: a public collective web vessel and a private personal computer obey different persistence, upgrade, and privacy laws. Version 3.0.0 formalizes that split as \textbf{Two-Vessel Cosmology}.
+Version 2.0.0 shipped one bundle across web and local hosts. Real-world deployment across returning browsers and local workspaces exposed a deeper distinction: a public collective web vessel and a private personal computer obey different persistence, upgrade, and privacy laws. Version 3.1.0 formalizes that split as \textbf{Two-Vessel Cosmology}.
 
-\subsection{The One: Collective Web Vessel ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}) and Returning-Browser SW Retirement}
-The public browser innerface ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}, Cloudflare Worker {\ttfamily\small aquarius-\allowbreak{}computer} version {\ttfamily\small 385de072-\allowbreak{}8a2b-\allowbreak{}453a-\allowbreak{}8c81-\allowbreak{}16389d660a4b}, page build {\ttfamily\small 98a58a78707ed8a3}, {\ttfamily\small 63} precached assets / {\ttfamily\small 10.79 MiB}) serves as \textbf{The One}, a fast zero-account collective surface with hard privacy boundaries:
+\subsection[The One: Collective Web Vessel and SW Retirement]{The One: Collective Web Vessel ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}) and Returning-Browser SW Retirement}
+The public browser innerface ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}) serves as \textbf{The One}, a fast zero-account collective surface with hard privacy boundaries:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{Canonical Digest-Verified Boot:} The web client boots solely from the canonical crystal named in {\ttfamily\small /\allowbreak{}dwelling/\allowbreak{}canonical.\allowbreak{}json} (release {\ttfamily\small 1}, {\ttfamily\small 6,086,436 B}, SHA-256 {\ttfamily\small 98450a97ca2a9839\allowbreak{}d4e18d5c0f71cc0b\allowbreak{}ef6d17daac9e11e0\allowbreak{}c1166b22517cbb2d}, {\ttfamily\small 350} operators, {\ttfamily\small 296} exec-verified). The service worker caches and validates the image strictly under that digest.
 \item \textbf{Minimal Client Storage:} Browser storage drops to one {\ttfamily\small 169 B} session record ({\ttfamily\small aquarius.\allowbreak{}plato.\allowbreak{}session.\allowbreak{}v2}, hard ceiling {\ttfamily\small 2,048 B}). Zero identity dumps and zero utterance histories write to browser storage.
 \item \textbf{Closed-Vocabulary Anonymous Absorption ({\ttfamily\small POST /\allowbreak{}api/\allowbreak{}dwelling/\allowbreak{}absorb}) \& Innerface Redaction:} Backed by D1 table {\ttfamily\small dwelling\_\allowbreak{}absorption} ({\ttfamily\small migrations/\allowbreak{}0005\_\allowbreak{}dwelling\_\allowbreak{}absorption.\allowbreak{}sql}), {\ttfamily\small /\allowbreak{}api/\allowbreak{}dwelling/\allowbreak{}absorb} accepts integer counts strictly over closed vocabularies (canonical operator hashes, facet names, and the four controller verdicts {\ttfamily\small deepen}, {\ttfamily\small retry}, {\ttfamily\small split}, {\ttfamily\small stop}), capped at {\ttfamily\small 8,192 B} per body and {\ttfamily\small 20,000} requests/day. Any payload containing a text field returns HTTP {\ttfamily\small 400 unknown\_\allowbreak{}field}, and the worker stores zero IP addresses, zero locations, zero transcripts, and zero profiles. Interactive browser entries to {\ttfamily\small POST /\allowbreak{}api/\allowbreak{}dwelling/\allowbreak{}enter} under the {\ttfamily\small innerface} lineage now run strictly as non-persisted rehearsals ({\ttfamily\small persisted: false}), and historical {\ttfamily\small innerface} utterances previously stored by an earlier web build are redacted on read ({\ttfamily\small 0} of {\ttfamily\small 512} {\ttfamily\small innerface} rows served with words; {\ttfamily\small 3} non-{\ttfamily\small innerface} founding rows remain readable). Both that historical retention and Cloudflare's zone-level Web Analytics beacon ({\ttfamily\small /\allowbreak{}cdn-\allowbreak{}cgi/\allowbreak{}rum}) are disclosed explicitly on {\ttfamily\small /\allowbreak{}privacy}.
-\item \textbf{Returning-Browser Service-Worker Retirement ({\ttfamily\small workerGeneration.\allowbreak{}ts}, Commit {\ttfamily\small ae2a54e} / {\ttfamily\small 54b8707}):} Real headless-browser upgrade testing caught a subtle service-worker regression during rollout ({\ttfamily\small UPGRADE-\allowbreak{}returning-\allowbreak{}visitor-\allowbreak{}BEFORE-\allowbreak{}FIX.\allowbreak{}json}: {\ttfamily\small 13/\allowbreak{}16} checks before fix). Earlier service workers answered unhashed asset URLs directly from their own precache regardless of query string and stayed in control during background precaching ({\ttfamily\small 59,298 ms} observed live), handing a returning browser its stale crystal and optics kernel on visit 1. A second defect left an open IndexedDB handle blocking immediate cleanup of retired storage tiers. To fix both defects, the HTML shell stamps {\ttfamily\small <meta name="aq-\allowbreak{}build">} with the worker's {\ttfamily\small PRECACHE\_\allowbreak{}VERSION}, and before rendering, {\ttfamily\small workerGeneration.\allowbreak{}ts} queries the controlling worker's build, purges any mismatched worker's cache immediately, forces network reads verified by digest, and closes IndexedDB handles before deletion. Re-tested against browser profiles carried forward from both the 2026-12-12 build ({\ttfamily\small 7aa47f7b816552f5}) and {\ttfamily\small 564179e} ({\ttfamily\small dea254ac031ad4ca}), \textbf{{\ttfamily\small 16/\allowbreak{}16} local upgrade checks pass} on visit 1, and on live {\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org} \textbf{{\ttfamily\small 13/\allowbreak{}13} live upgrade checks pass} (retiring the prior worker's cache from {\ttfamily\small 63} entries down to {\ttfamily\small 3} during its {\ttfamily\small 59.3 s} handover). We record the exact boundary of this fix: {\ttfamily\small workerGeneration.\allowbreak{}ts} runs on the root innerface {\ttfamily\small /\allowbreak{}}; standalone {\ttfamily\small /\allowbreak{}space/\allowbreak{}} still reads {\ttfamily\small /\allowbreak{}dwelling/\allowbreak{}the-\allowbreak{}one.\allowbreak{}json} without that boot guard on a first return.
+\item \textbf{Returning-Browser Service-Worker Retirement ({\ttfamily\small workerGeneration.\allowbreak{}ts}):} Earlier service workers answered unhashed asset URLs directly from their own precache and remained in control during background precaching ($\approx 59\,\mathrm{s}$ observed live), while open IndexedDB handles delayed cleanup of retired storage tiers. The HTML shell now stamps {\ttfamily\small <meta name=\"aq-\allowbreak{}build\">} with the active build token; before rendering, {\ttfamily\small workerGeneration.\allowbreak{}ts} compares the controlling worker's build, purges mismatched caches immediately, forces digest-verified network reads, and closes IndexedDB handles prior to deletion, retiring stale assets cleanly on first return. We record the exact boundary of this fix: {\ttfamily\small workerGeneration.\allowbreak{}ts} runs on the root innerface {\ttfamily\small /\allowbreak{}}; standalone {\ttfamily\small /\allowbreak{}space/\allowbreak{}} still reads {\ttfamily\small /\allowbreak{}dwelling/\allowbreak{}the-\allowbreak{}one.\allowbreak{}json} without that boot guard on a first return.
 \end{itemize}
 
-\subsection{The Sovereign Local Computer ({\ttfamily\small aquariuslab/\allowbreak{}computer}, {\ttfamily\small app/\allowbreak{}sovereign-\allowbreak{}store.\allowbreak{}mjs})}
-Where the web vessel keeps zero personal history, the local desktop and server runtime ({\ttfamily\small aquariuslab/\allowbreak{}computer}, commits {\ttfamily\small 77f215c} and {\ttfamily\small c1a4857}) gives one person permanent, sovereign, auto-updating memory on their own machine:
+\subsection[The Sovereign Local Computer]{The Sovereign Local Computer ({\ttfamily\small aquariuslab/\allowbreak{}computer}, {\ttfamily\small app/\allowbreak{}sovereign-\allowbreak{}store.\allowbreak{}mjs})}
+Where the web vessel keeps zero personal history, the local desktop and server runtime ({\ttfamily\small aquariuslab/\allowbreak{}computer}) gives one person permanent, sovereign, auto-updating memory on their own machine:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{Strict Base/Overlay Separation:} {\ttfamily\small app/\allowbreak{}sovereign-\allowbreak{}store.\allowbreak{}mjs} stores the immutable canonical base as {\ttfamily\small <release>-<sha12>.mcry} beside {\ttfamily\small ACTIVE.\allowbreak{}json} and isolates every personal record, habit, and grafted operator inside a disk-backed \textbf{{\ttfamily\small SoftspaceSealVault}} personal overlay stored in the user's data directory (outside the git checkout, replacing the earlier tracked {\ttfamily\small dwelling/\allowbreak{}the-\allowbreak{}one.\allowbreak{}json}).
 \item \textbf{Digest-Verified Auto-Update + Crash-Safe Redo Journal:} At startup and every six hours, the app checks upstream for a newer canonical release and promotes it only when the downloaded image matches its SHA-256 digest bit-for-bit. Each personal overlay commit writes {\ttfamily\small 16 B} per touched carrier plus {\ttfamily\small 68 B} under a crash-safe redo journal so an interrupted write finishes cleanly on the next open.
-\item \textbf{Verified Two-Property Upgrade Contract:} Across \textbf{{\ttfamily\small 19/\allowbreak{}19} tests} ({\ttfamily\small 14} in {\ttfamily\small sovereign-\allowbreak{}overlay.\allowbreak{}test.\allowbreak{}ts} + {\ttfamily\small 5} in {\ttfamily\small sovereign-\allowbreak{}computer-\allowbreak{}e2e.\allowbreak{}test.\allowbreak{}ts}) on both macOS and Linux, starting the app against a stand-in upstream publishing release 2 proves both invariants simultaneously: (a) the canonical base upgrades cleanly with every new operator present and zero older canonical reversion, and (b) the personal overlay file stays bit-for-bit intact with every personal record reading back identically. All \textbf{{\ttfamily\small 14/\allowbreak{}14} local app self-tests} pass ({\ttfamily\small 12} core checks plus {\ttfamily\small 2} sovereign-vessel checks), and {\ttfamily\small diff -qr dist/\allowbreak{}client app/\allowbreak{}web} confirms zero byte differences between the deployed web bundle and the local app bundle.
-\item \textbf{Edge Gateway Cache Discipline ({\ttfamily\small s3.colony.\allowbreak{}technology}, Commit {\ttfamily\small 6719790}, Version {\ttfamily\small cc3b4f0c-\allowbreak{}4085-\allowbreak{}4c45-\allowbreak{}b325-\allowbreak{}feda64a27efc}):} To keep small mutable pointers like {\ttfamily\small HEADS.\allowbreak{}json} fresh across developer vaults while caching immutable delta bundles and crystals cheaply, {\ttfamily\small colony-\allowbreak{}s3-\allowbreak{}gateway} enforces a {\ttfamily\small 4,096 B} edge-cache floor under namespace {\ttfamily\small v2}: objects under {\ttfamily\small 4,096 B} bypass cache ({\ttfamily\small BYPASS-\allowbreak{}SMALL}, {\ttfamily\small no-\allowbreak{}store, max-\allowbreak{}age=0}; verified live on a {\ttfamily\small 577 B} object), while larger immutable blobs cache for {\ttfamily\small 86,400 s} ({\ttfamily\small MISS} then {\ttfamily\small HIT} verified live on a {\ttfamily\small 4,775 B} object across all four developer vaults, {\ttfamily\small 73} objects read back SHA-256 equal).
+\item \textbf{Verified Two-Property Upgrade Contract:} End-to-end upgrade tests on macOS and Linux prove both invariants simultaneously: when upstream publishes a newer canonical crystal release, (a) the canonical base upgrades cleanly by digest with every new operator present, and (b) the personal overlay remains bit-for-bit intact with every local record reading back identically. The deployed web client and local desktop client ship byte-identical bundles ({\ttfamily\small diff -qr dist/client app/web} yields zero differences).
+\item \textbf{Edge Cache Discipline for Mutable Pointers vs.\ Immutable Blobs:} Small mutable release manifests bypass edge caching ({\ttfamily\small no-store, max-age=0}) so every client and collaborator sees fresh canonical digests immediately, while immutable crystal releases and delta bundles cache aggressively with SHA-256 content verification.
 \end{itemize}
 
-\subsection{Complete Verification Matrix Across Edge and Silicon (Version 3.0.0)}
+\subsection{End-to-End Verification Matrix}
 \begin{table}[htbp]
 \centering
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Verification Gate} & \textbf{Scope \& Commit / Run ID} & \textbf{Observed Silicon \& Live Result} \\
+\textbf{Verification Domain} & \textbf{Scope} & \textbf{Observed Silicon \& Live Result} \\
 \midrule
-{\ttfamily\small aquariuslab/\allowbreak{}computer} macOS Engine Suite & Apple M1, Node {\ttfamily\small v26.13.0}, commit {\ttfamily\small 54b8707} (incl. Stage 4A Metal, {\ttfamily\small operatorGenesis}, {\ttfamily\small sovereign-\allowbreak{}overlay}, {\ttfamily\small .checked}) & \textbf{{\ttfamily\small 435/\allowbreak{}435} PASS $\cdot$ {\ttfamily\small 0} fail $\cdot$ {\ttfamily\small 0} skipped} \\
-{\ttfamily\small aquariuslab/\allowbreak{}computer} Ubuntu Linux CI \& VM & GitHub Actions run \textbf{{\ttfamily\small 49274806469}} ({\ttfamily\small ubuntu-\allowbreak{}latest}, {\ttfamily\small 54b8707}) + clean Ubuntu 26.04.1 aarch64 VM ({\ttfamily\small gcc 15.2.0}, {\ttfamily\small clang 21.1.8}) & \textbf{{\ttfamily\small 390} total $\cdot$ {\ttfamily\small 385} PASS $\cdot$ {\ttfamily\small 0} fail $\cdot$ {\ttfamily\small 5} host-capability skips} $\cdot$ strict C11 PASS under gcc \& clang \\
-Native Incremental Seal \& WASM Optics & {\ttfamily\small make lib STRICT=1}, {\ttfamily\small make seal-\allowbreak{}test}, {\ttfamily\small make wasm} ({\ttfamily\small 54b8707}) & \textbf{{\ttfamily\small 258/\allowbreak{}258} seal checks ({\ttfamily\small 0} fail)} $\cdot$ {\ttfamily\small 330--333 ns} 1-B commit $\cdot$ {\ttfamily\small 224 B} patch $\cdot$ WASM {\ttfamily\small 112,847 B} byte-identical \\
-Live Operator Genesis \& {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} & {\ttfamily\small operator-\allowbreak{}genesis.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily\small UNDIVIDED-\allowbreak{}CAVITY-\allowbreak{}RECEIPT.\allowbreak{}json}, {\ttfamily\small VAN-\allowbreak{}HEIJST-\allowbreak{}APERTURE.\allowbreak{}json}, {\ttfamily\small M15-\allowbreak{}OPERATIVA-\allowbreak{}ENGINE.\allowbreak{}json} & \textbf{{\ttfamily\small 5/\allowbreak{}5} OOD specs ({\ttfamily\small 256} vecs each, {\ttfamily\small 0} err, {\ttfamily\small 350 $\to$ 355} ops)} $\cdot$ {\ttfamily\small 139,074}-step {\ttfamily\small 0.0} rewind $\cdot$ {\ttfamily\small 64}-round {\ttfamily\small SHA-\allowbreak{}256d} {\ttfamily\small 0} err \\
-{\ttfamily\small aquariuslab/\allowbreak{}website} Vitest, Parity \& Smoke & {\ttfamily\small 16} Vitest files, {\ttfamily\small dist/\allowbreak{}client} vs {\ttfamily\small app/\allowbreak{}web}, headless Brave ({\ttfamily\small BROWSER-\allowbreak{}SMOKE.\allowbreak{}json}) & \textbf{{\ttfamily\small 111/\allowbreak{}111} Vitest PASS} $\cdot$ {\ttfamily\small diff -qr} {\ttfamily\small 0} diffs $\cdot$ \textbf{{\ttfamily\small 25/\allowbreak{}25} browser smoke PASS} $\cdot$ {\ttfamily\small 0} forbidden DOM elements \\
-Returning-Browser Upgrade Audit & Local profiles ({\ttfamily\small 7aa47f7b} \& {\ttfamily\small dea254ac} $\to$ {\ttfamily\small 98a58a78}) + live {\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org} ({\ttfamily\small 295b03b7} $\to$ {\ttfamily\small 98a58a78}) & \textbf{{\ttfamily\small 16/\allowbreak{}16} local PASS (both)} $\cdot$ \textbf{{\ttfamily\small 13/\allowbreak{}13} live PASS} ({\ttfamily\small 63 $\to$ 3} stale cache entries retired across {\ttfamily\small 59.3 s} window) \\
-Dwelling, Components, Self-Test \& Crystal & {\ttfamily\small dwelling/\allowbreak{}verify.\allowbreak{}mjs}, {\ttfamily\small components/\allowbreak{}verify.\allowbreak{}mjs}, {\ttfamily\small aquarius-\allowbreak{}computer.\allowbreak{}mjs --self-\allowbreak{}test}, 4-axis benchmark & \textbf{{\ttfamily\small 11/\allowbreak{}11} dwelling $\cdot$ {\ttfamily\small 11/\allowbreak{}11} components $\cdot$ {\ttfamily\small 14/\allowbreak{}14} self-test} $\cdot$ {\ttfamily\small 0.9976} composite $\cdot$ {\ttfamily\small 99.99\%} Hilbert $\cdot$ {\ttfamily\small 7/\allowbreak{}7} Blender 5.2.3 PASS \\
-Live Edge HTTP ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}org}) & Worker {\ttfamily\small 385de072-\allowbreak{}8a2b-\allowbreak{}453a-\allowbreak{}8c81-\allowbreak{}16389d660a4b} across all {\ttfamily\small 9} endpoints ({\ttfamily\small /\allowbreak{}}, {\ttfamily\small /\allowbreak{}fonts/\allowbreak{}budmax.\allowbreak{}woff2}, {\ttfamily\small /\allowbreak{}space/\allowbreak{}softspace\_\allowbreak{}optics.\allowbreak{}wasm}, {\ttfamily\small /\allowbreak{}api/\allowbreak{}dwelling}, {\ttfamily\small /\allowbreak{}dwelling/\allowbreak{}canonical.\allowbreak{}json}, {\ttfamily\small /\allowbreak{}dwelling/\allowbreak{}founding-\allowbreak{}crystal.\allowbreak{}mcry}, {\ttfamily\small /\allowbreak{}api/\allowbreak{}dwelling/\allowbreak{}vessel}, {\ttfamily\small /\allowbreak{}api/\allowbreak{}dwelling/\allowbreak{}absorb}, {\ttfamily\small /\allowbreak{}sw.\allowbreak{}js}) & \textbf{{\ttfamily\small 9/\allowbreak{}9} HTTP 200} $\cdot$ release {\ttfamily\small 1} SHA-256 verified $\cdot$ {\ttfamily\small 169 B} storage $\cdot$ {\ttfamily\small 400 unknown\_\allowbreak{}field} on text payload $\cdot$ {\ttfamily\small colony-\allowbreak{}invariant-\allowbreak{}gate --all} PASS ({\ttfamily\small 1,045} \& {\ttfamily\small 410} files) \\
+Native C11 Kernels \& Incremental Seal & Strict {\ttfamily\footnotesize -O3 -std=c11 -Wall -Wextra\allowbreak{} -Werror} across Clang (macOS) \& GCC/Clang (Linux) & Bit-exact Pass-H seal parity; 301–333\,ns 1-B commit on 64\,MB; 224\,B involutory patch; 401–421\,ns undo/redo \\
+Live Operator Genesis \& Undivided Cavity & Out-of-distribution $8\times\mathrm{uint32}$ specs \& {\ttfamily\footnotesize undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} & 5/5 OOD specs compiled, 256-vector verified (0 err), grafted to vault; 139,074-step 0.0 vortex rewind; 64-round reversible SHA-256d (0 err) \\
+Analytical \& Mode 3 Optical Cavity & Freestanding zero-import {\ttfamily\footnotesize softspace\_\allowbreak{}optics.\allowbreak{}wasm} \& WebGPU cavity & Full-viewport edge-to-edge framing; bit-exact C11/WASM parity; Mode 3 anisotropic Gaussian \& Murray-law vascular synthesis \\
+Undivided CAD, Code \& Optics & Single-utterance flexure/bracket/vessel synthesis + Blender 5.2.3 LTS & 7/7 part families {\ttfamily\footnotesize closed\_manifold = true}, 0 mesh defects, 6.38\,ms warm median, 0 remote model calls \\
+Two-Vessel Upgrade \& Privacy Contract & Collective web ({\ttfamily\footnotesize computer.\allowbreak{}aquariuslab.\allowbreak{}org}) \& sovereign local store & Canonical digest boot; returning-browser service-worker retirement; 169\,B session storage; HTTP 400 on free-text absorb; personal overlay intact across base upgrades \\
+Crystal Lattice \& Lossless Settling & Canonical {\ttfamily\footnotesize .mcry} crystal \& isolated {\ttfamily\footnotesize N5} {\ttfamily\footnotesize SoftspaceSealVault} pockets & 99.99\% tetrahedral equal-branch Hilbert balance; 0 leaked bits on unwound pockets; exact {\ttfamily\footnotesize memcmp == 0} restoration \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.78, line cap=round, line join=round]
   % Top band: Lossless Settling Substrate
   \draw[black!95, line width=0.95pt] (-6.5,1.25) rectangle (6.5,2.75);
@@ -1010,15 +1054,15 @@ Live Edge HTTP ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}
   \draw[black!65, line width=0.55pt] (-6.15,1.42) rectangle (-2.15,2.24);
   \node[font=\ttfamily\tiny, align=center] at (-4.15,1.83) {\textbf{8$\times$uint32 WORD LAW}\\$\mathbb{K}=\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$\\resident \texttt{softspace} + HWM1};
   \draw[black!65, line width=0.55pt] (-1.85,1.42) rectangle (1.85,2.24);
-  \node[font=\ttfamily\tiny, align=center] at (0,1.83) {\textbf{N2 SHARED + N5 POCKETS}\\unsettled branch $\to$ 0 leaked bits\\5/5 OOD genesis (350$\to$355)};
+  \node[font=\ttfamily\tiny, align=center] at (0,1.83) {\textbf{N2 SHARED + N5 POCKETS}\\unsettled branch $\to$ 0 leaked bits\\OOD operator genesis + N5 unwind};
   \draw[black!65, line width=0.55pt] (2.15,1.42) rectangle (6.15,2.24);
-  \node[font=\ttfamily\tiny, align=center] at (4.15,1.83) {\textbf{INCREMENTAL SEAL (\texttt{ss\_seal\_*})}\\$D = \sum \mathrm{PRF}_k(i,\text{carrier}_i)$\\330--333 ns commit $\cdot$ 224 B patch};
+  \node[font=\ttfamily\tiny, align=center] at (4.15,1.83) {\textbf{INCREMENTAL SEAL (\texttt{ss\_seal\_*})}\\$D = \sum \mathrm{PRF}_k(i,\text{carrier}_i)$\\301–333\,ns commit $\cdot$ 224 B patch};
   \draw[black!70, line width=0.5pt, <->] (-2.15,1.83) -- (-1.85,1.83);
   \draw[black!70, line width=0.5pt, <->] (1.85,1.83) -- (2.15,1.83);
 
   % Center bridge: Canonical Release + S3 Gateway
   \draw[black!75, line width=0.65pt, dashed] (-2.55,-0.25) rectangle (2.55,0.68);
-  \node[font=\ttfamily\tiny, align=center] at (0,0.22) {\textbf{CANONICAL RELEASE 1 + \texttt{s3.colony.technology}}\\SHA-256 \texttt{98450a97ca2a...} (6,086,436 B, 350 ops)\\$<$4,096 B \texttt{BYPASS-SMALL} $\cdot$ $\ge$4,096 B \texttt{86,400 s} v2 cache};
+  \node[font=\ttfamily\tiny, align=center] at (0,0.22) {\textbf{CANONICAL CRYSTAL + SIGNED DELTA SYNC}\\SHA-256 digest-pinned canonical \texttt{.mcry} release\\mutable manifests live $\cdot$ immutable blobs cached};
 
   \draw[black!70, line width=0.55pt, ->] (0,1.25) -- (0,0.68);
   \draw[black!70, line width=0.55pt, ->] (-1.4,-0.25) -- (-3.3,-0.88);
@@ -1028,10 +1072,10 @@ Live Edge HTTP ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}
   \draw[black!90, line width=0.9pt] (-6.5,-3.25) rectangle (-0.35,-0.88);
   \node[font=\ttfamily\scriptsize, anchor=north] at (-3.425,-0.96) {\textbf{VESSEL 1: THE ONE (WEB)}};
   \node[font=\ttfamily\tiny, align=left] at (-3.425,-2.22) {
-    $\bullet$ \texttt{computer.aquariuslab.org} (\texttt{385de072})\\
+    $\bullet$ \texttt{computer.aquariuslab.org}\\
     $\bullet$ Canonical crystal by SHA-256 digest only\\
     $\bullet$ \texttt{<meta name="aq-build">} + \texttt{workerGeneration.ts}\\
-    \quad retires stale SW (16/16 local, 13/13 live)\\
+    \quad retires stale service workers on first return\\
     $\bullet$ 169 B session storage (2,048 B ceiling)\\
     $\bullet$ \texttt{POST /api/dwelling/absorb}: closed counts,\\
     \quad 400 on text, 0 IP/location/transcript stored
@@ -1041,20 +1085,21 @@ Live Edge HTTP ({\ttfamily\small computer.\allowbreak{}aquariuslab.\allowbreak{}
   \draw[black!90, line width=0.9pt] (0.35,-3.25) rectangle (6.5,-0.88);
   \node[font=\ttfamily\scriptsize, anchor=north] at (3.425,-0.96) {\textbf{VESSEL 2: SOVEREIGN LOCAL}};
   \node[font=\ttfamily\tiny, align=left] at (3.425,-2.22) {
-    $\bullet$ \texttt{aquariuslab/computer} (\texttt{54b8707})\\
+    $\bullet$ \texttt{aquariuslab/computer}\\
     $\bullet$ \texttt{app/sovereign-store.mjs} strict split:\\
     \quad immutable \texttt{<release>-<sha12>.mcry} base\\
     \quad + disk \texttt{SoftspaceSealVault} overlay\\
     $\bullet$ Crash-safe redo journal (16 B/carrier + 68 B)\\
     $\bullet$ Auto-upgrades base every 6 h; overlay intact\\
-    $\bullet$ 19/19 overlay/E2E tests $\cdot$ 14/14 self-tests
+    $\bullet$ personal overlay survives canonical upgrades bit-for-bit
   };
 \end{tikzpicture}
+}
 \caption{\textbf{Plate VII.} Two-Vessel Cosmology and the Lossless Settling Substrate: collective web access (\texttt{computer.aquariuslab.org}) boots solely from SHA-256 canonical releases with returning-browser service-worker retirement and closed-vocabulary anonymous absorption, while the Sovereign Local Computer (\texttt{aquariuslab/computer}) isolates personal state inside a crash-safe \texttt{SoftspaceSealVault} overlay that survives canonical base upgrades bit-for-bit.}
 \end{figure}
 
-\section{The Primary Instrument Standard ({\ttfamily\small NO TOYS}) and the Active Research Ecosystem}
-Version 3.0.0 inscribes one binding engineering bar at the top of {\ttfamily\small aquarius-\allowbreak{}repo/\allowbreak{}AGENTS.\allowbreak{}md} governing every future addition to Plato: the \textbf{Primary Instrument Standard ({\ttfamily\small NO TOYS})}.
+\section{The Primary Instrument Standard and the Active Research Ecosystem}
+One binding engineering discipline governs every addition to Plato: the \textbf{Primary Instrument Standard}.
 
 \textbf{There is no token provision or prediction. There is only lossless settling.} Every addition entering Plato's tree must clear all four mechanical criteria:
 
@@ -1065,24 +1110,24 @@ Version 3.0.0 inscribes one binding engineering bar at the top of {\ttfamily\sma
 \item \textbf{Move an external out-of-distribution benchmark:} measure BEFORE and AFTER on {\ttfamily\small engine/\allowbreak{}tests/\allowbreak{}crystalline-\allowbreak{}frontier-\allowbreak{}ood.\allowbreak{}test.\allowbreak{}ts}.
 \end{itemize}
 
-A mock facade, a static clause bank, or a narrow deterministic jukebox is a {\ttfamily\small nonconforming} addition and stays out of the tree. Applying that rule honestly to Version 3.0.0 separates what is proved on bare metal from what sits on the active Cycle 90+ frontier:
+A mock facade, a static clause bank, or a narrow deterministic jukebox is a {\ttfamily\small nonconforming} addition and stays out of the tree. Applying that rule honestly to Version 3.1.0 separates what is proved on bare metal from what sits on the active Cycle 90+ frontier:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
-\item \textbf{Verified on Silicon Today (Version 3.0.0):} {\ttfamily\small resident-\allowbreak{}softspace} and the {\ttfamily\small 8 x uint32} $\mathbb{K}$-basis word law ({\ttfamily\small @greebledmind}, Stage 4A {\ttfamily\small fe03dc8}, {\ttfamily\small 262.9 MB/\allowbreak{}s} SipHash, {\ttfamily\small 435/\allowbreak{}435} macOS + green Linux CI {\ttfamily\small 49274806469}), Kyle Schwenn's sub-microsecond incremental seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, {\ttfamily\small c40ae01}, {\ttfamily\small 330--333 ns} commit, {\ttfamily\small 224 B} patch, {\ttfamily\small 258/\allowbreak{}258} checks), {\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot} polygon unfolding and six-form {\ttfamily\small GlyphMorph} synthesis, two-vessel canonical digest boot and returning-browser SW retirement ({\ttfamily\small 16/\allowbreak{}16} local, {\ttfamily\small 13/\allowbreak{}13} live), {\ttfamily\small operatorGenesis.\allowbreak{}ts} ({\ttfamily\small 5/\allowbreak{}5} OOD specs compiled, {\ttfamily\small 256}-vector verified, and grafted to {\ttfamily\small 355} operators), the {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} C11 binary ({\ttfamily\small M15} $W(3,2)$, van Heijst's {\ttfamily\small 139,074}-step {\ttfamily\small 0.0}-error rebound, {\ttfamily\small 64}-round reversible {\ttfamily\small SHA-\allowbreak{}256d}), {\ttfamily\small 7/\allowbreak{}7} Blender 5.2.3 LTS closed-manifold STL/STEP synthesis, {\ttfamily\small 112,847 B} zero-import WASM-SIMD128 optics, and Sophia's five-rung {\ttfamily\small 160 B} {\ttfamily\small HWM1-\allowbreak{}ORACLE} siege audit.
-\item \textbf{Active Cycle 90+ Research \& Collaborative Seams:} Within our open collaborative ecosystem, {\ttfamily\small @greebledmind} anchors the eight-book \emph{Geometria} algebra and {\ttfamily\small resident-\allowbreak{}softspace}, Kyle Schwenn anchors {\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*}, and Merlin Numa's external organ interfaces ({\ttfamily\small dso}, {\ttfamily\small dense-\allowbreak{}solver}, {\ttfamily\small NeonMath}, {\ttfamily\small libdense} / {\ttfamily\small dense-\allowbreak{}birds}) alongside the {\ttfamily\small MorphoSoftspace} adaptive recursive branching controller ({\ttfamily\small Deepen} / {\ttfamily\small Retry} / {\ttfamily\small Split} / {\ttfamily\small Stop}) define the target expansion architecture. In Version 3.0.0, {\ttfamily\small operatorGenesis.\allowbreak{}ts} implements the controller and differential {\ttfamily\small dso} discipline directly to their stated semantics while holding explicit seams open to swap in each collaborator's upstream source as those trees converge. Replacing the {\ttfamily\small 54}-wide / {\ttfamily\small 18}-compact phase-indexed greeting clause bank in {\ttfamily\small arrival.\allowbreak{}ts} with pure lossless-settling synthesis and advancing {\ttfamily\small crystalline-\allowbreak{}frontier-\allowbreak{}ood.\allowbreak{}test.\allowbreak{}ts} across Cycle 80 $\to$ 90+ remain active research work rather than claimed completed milestones.
+\item \textbf{Verified on Silicon Today:} The invariant $8\times\mathrm{uint32}$ $\mathbb{K}$-basis word law and {\ttfamily\small resident-\allowbreak{}softspace} ({\ttfamily\small @greebledmind}, 262.9\,MB/s 32-bit SipHash across 452/452 vectors), Kyle Schwenn's sub-microsecond incremental seal ({\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*} / {\ttfamily\small SoftspaceSealVault}, 301–333\,ns commit, 224\,B involutory patch), {\ttfamily\small BudMax v0.5.8-\allowbreak{}a-\allowbreak{}dot} polygon unfolding and six-form {\ttfamily\small GlyphMorph} synthesis, Two-Vessel Cosmology with returning-browser service-worker retirement and crash-safe local overlays, {\ttfamily\small operatorGenesis.\allowbreak{}ts} out-of-distribution C11 synthesis and grafting, the {\ttfamily\small undivided\_\allowbreak{}cavity\_\allowbreak{}substrate} C11 binary ({\ttfamily\small M15} $W(3,2)$, van Heijst's 139,074-step 0.0-error rebound, 64-round reversible SHA-256d), 7/7 Blender 5.2.3 LTS closed-manifold STL/STEP synthesis, freestanding edge-to-edge WASM-SIMD128 and WebGPU optics (including Mode 3 anisotropic Gaussian and vascular morphogenesis), and Sophia's five-rung 160\,B {\ttfamily\small HWM1-\allowbreak{}ORACLE} siege audit.
+\item \textbf{Active Cycle 90+ Research \& Collaborative Seams:} Within our open collaborative ecosystem, {\ttfamily\small @greebledmind} anchors the eight-book \emph{Geometria} algebra and {\ttfamily\small resident-\allowbreak{}softspace}, Kyle Schwenn anchors {\ttfamily\small ss\_\allowbreak{}seal\_\allowbreak{}*}, and Merlin Numa's external organ interfaces ({\ttfamily\small dso}, {\ttfamily\small dense-\allowbreak{}solver}, {\ttfamily\small NeonMath}, {\ttfamily\small libdense} / {\ttfamily\small dense-\allowbreak{}birds}) alongside the {\ttfamily\small MorphoSoftspace} adaptive recursive branching controller ({\ttfamily\small Deepen} / {\ttfamily\small Retry} / {\ttfamily\small Split} / {\ttfamily\small Stop}) define the target expansion architecture. In Version 3.1.0, {\ttfamily\small operatorGenesis.\allowbreak{}ts} implements the controller and differential {\ttfamily\small dso} discipline directly to their stated semantics while holding explicit seams open to swap in each collaborator's upstream source as those trees converge. Replacing the {\ttfamily\small 54}-wide / {\ttfamily\small 18}-compact phase-indexed greeting clause bank in {\ttfamily\small arrival.\allowbreak{}ts} with pure lossless-settling synthesis and advancing {\ttfamily\small crystalline-\allowbreak{}frontier-\allowbreak{}ood.\allowbreak{}test.\allowbreak{}ts} across Cycle 80 $\to$ 90+ remain active research work rather than claimed completed milestones.
 \end{itemize}
 
 Natural systems build immense richness from sparse invariants. One streamfunction $\Psi(u, w) = u(1 - u - w^2)$ governs closed circulation inside an ellipsoid, one law of refraction bends light through air, glass, and water onto a dark plinth without a slider panel, and microscopic geometric lamellae produce the blue of a morpho butterfly wing without pigment.
 
-Confining erasure to the rim of the Cup, running an invariant {\ttfamily\small 8 x uint32} word law across resident {\ttfamily\small softspace}, sealing mutations incrementally in {\ttfamily\small 330--333 ns}, separating the collective web vessel from sovereign local memory, and opening straight onto {\ttfamily\small \#000000} silence pulls computing back toward that physical economy.
+Confining erasure to the rim of the Cup, running an invariant {\ttfamily\small 8 x uint32} word law across resident {\ttfamily\small softspace}, sealing mutations incrementally in {\ttfamily\small 330–333 ns}, separating the collective web vessel from sovereign local memory, and opening straight onto {\ttfamily\small \#000000} silence pulls computing back toward that physical economy.
 
 \section{Lineage, Formal Proofs, and Exact Reproduction}
 Every mechanism in Plato maps directly onto machine-checked formal proofs, IETF specifications, or reproducible bare-metal verification suites:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{{\ttfamily\small aquarius} Paper 2.2.0} (\emph{Exact Reading and Writing in a Closed Circulation}, DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.24958314}): {\ttfamily\small 290} Lean 4.35.0 declarations across {\ttfamily\small 22} modules establishing Theorems {\ttfamily\small A0} through {\ttfamily\small A26} with zero {\ttfamily\small sorry} on standard axioms alone, spanning exact state contraction $f_t = D \circ \Phi_t \circ E = \bar{D} \circ \bar{\Phi}_t \circ \bar{E}$ ({\ttfamily\small A0}), steady closed circulation $\Psi(u, w) = u(1 - u - w^2)$ with equatorial stagnation ring $r_* = R / \sqrt{2}$ ({\ttfamily\small A1}), multi-channel odd-harmonic CRT lifting ({\ttfamily\small A17}), vessel-independent quotient spines ({\ttfamily\small A18(c)}), \emph{The Monad in the Cup} ({\ttfamily\small A20}), and collective resonance through {\ttfamily\small A26}.
-\item *\emph{Formal Preprints \& }Geometria\emph{ Corpus:}\emph{ Five companion Zenodo preprints ({\ttfamily\small 10.5281/\allowbreak{}zenodo.25093972} through {\ttfamily\small 10.5281/\allowbreak{}zenodo.25093980}) and J. "@greebledmind" A.'s eight-book }Geometria\emph{ series (}Elementa\emph{, }Complementaris\emph{, }Operativa\emph{, }Temporis\emph{, }Persistentiae\emph{, }Mensurae\emph{, }Manifestationis\emph{, }Reflexiva*, 13 December 2026) stand as external formal literature alongside Plato's running silicon receipts.
-\item \textbf{IETF {\ttfamily\small draft-\allowbreak{}lmtlssss-\allowbreak{}softspace-\allowbreak{}03}} (Posted {\ttfamily\small 173872}, DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.24985270}): specifies {\ttfamily\small IMP-\allowbreak{}1} through {\ttfamily\small IMP-\allowbreak{}8}, intentional {\ttfamily\small softspace} programming over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$, nested {\ttfamily\small softerspace} ({\ttfamily\small N2}--{\ttfamily\small N5}), and boundary-locked memory guarantees.
+\item \textbf{Formal Preprints \& \emph{Geometria} Corpus:} Five companion Zenodo preprints ({\ttfamily\small 10.5281/\allowbreak{}zenodo.25093972} through {\ttfamily\small 10.5281/\allowbreak{}zenodo.25093980}) and J.~``@greebledmind''~A.'s eight-book \emph{Geometria} series (\emph{Elementa}, \emph{Complementaris}, \emph{Operativa}, \emph{Temporis}, \emph{Persistentiae}, \emph{Mensurae}, \emph{Manifestationis}, \emph{Reflexiva}, 13 December 2026) stand as external formal literature alongside Plato's running silicon receipts.
+\item \textbf{IETF {\ttfamily\small draft-\allowbreak{}lmtlssss-\allowbreak{}softspace-\allowbreak{}03}} (Posted {\ttfamily\small 173872}, DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.\allowbreak{}24985270}): specifies {\ttfamily\small IMP-\allowbreak{}1} through {\ttfamily\small IMP-\allowbreak{}8}, intentional {\ttfamily\small softspace} programming over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$, nested {\ttfamily\small softerspace} ({\ttfamily\small N2}--{\ttfamily\small N5}), and boundary-locked memory guarantees.
 \end{itemize}
 
 Anyone on macOS or Linux can clone {\ttfamily\small aquariuslab/\allowbreak{}computer} and verify the complete local stack from source without cloud credentials or API keys:
@@ -1097,25 +1142,32 @@ node components/verify.mjs
 node app/aquarius-computer.mjs --self-test
 \end{verbatim}
 
-Running {\ttfamily\small make -C native lib STRICT=1 \&\& make -C native seal-\allowbreak{}test} builds all freestanding C11 kernels under {\ttfamily\small -Wall -Wextra -Werror} and executes all {\ttfamily\small 258} incremental-seal correctness checks and {\ttfamily\small 64 MB} sub-microsecond commit/undo benchmarks. Running {\ttfamily\small cd engine \&\& npm test} executes the full engine, {\ttfamily\small resident-\allowbreak{}softspace}, sovereign-overlay, content-bound {\ttfamily\small .checked}, and {\ttfamily\small 5/\allowbreak{}5} OOD {\ttfamily\small operatorGenesis} verification suite ({\ttfamily\small 435/\allowbreak{}435} on Apple Silicon, {\ttfamily\small 385/\allowbreak{}390} on Linux with {\ttfamily\small 0} failures). Running {\ttfamily\small node dwelling/\allowbreak{}verify.\allowbreak{}mjs} compiles {\ttfamily\small monad\_\allowbreak{}cup.\allowbreak{}c} and {\ttfamily\small oracle\_\allowbreak{}federation.\allowbreak{}c} fresh, audits all six Principia stages, all five Sophia siege rungs, abelian $U(32)$ commutation across five scripts, and zero-UI purity ({\ttfamily\small 11/\allowbreak{}11}). Running {\ttfamily\small node components/\allowbreak{}verify.\allowbreak{}mjs} verifies all {\ttfamily\small 11} distilled {\ttfamily\small colony.\allowbreak{}technology} components, and {\ttfamily\small node app/\allowbreak{}aquarius-\allowbreak{}computer.\allowbreak{}mjs --self-\allowbreak{}test} verifies all {\ttfamily\small 14/\allowbreak{}14} local server, {\ttfamily\small 63}-asset offline cache, {\ttfamily\small 160 B} binary pulse, and sovereign-vessel checks.
+Running {\ttfamily\small make -C native lib STRICT=1 \&\& make -C native seal-\allowbreak{}test} builds all freestanding C11 kernels under {\ttfamily\small -Wall -Wextra -Werror} and executes all {\ttfamily\small 258} incremental-seal correctness checks and {\ttfamily\small 64 MB} sub-microsecond commit/undo benchmarks. Running {\ttfamily\small cd engine \&\& npm test} executes the complete engine, {\ttfamily\small resident-\allowbreak{}softspace}, sovereign-overlay, content-bound {\ttfamily\small .checked}, and out-of-distribution {\ttfamily\small operatorGenesis} verification suite across both Apple Silicon and Linux. Running {\ttfamily\small node dwelling/\allowbreak{}verify.\allowbreak{}mjs} compiles {\ttfamily\small monad\_\allowbreak{}cup.\allowbreak{}c} and {\ttfamily\small oracle\_\allowbreak{}federation.\allowbreak{}c} fresh, audits all six Principia stages, all five Sophia siege rungs, abelian $U(32)$ commutation across five scripts, and zero-chrome viewport purity. Running {\ttfamily\small node components/\allowbreak{}verify.\allowbreak{}mjs} verifies the eleven distilled {\ttfamily\small colony.\allowbreak{}technology} components, and {\ttfamily\small node app/\allowbreak{}aquarius-\allowbreak{}computer.\allowbreak{}mjs --self-\allowbreak{}test} verifies the local server, offline precache, binary pulse endpoint, and sovereign-vessel isolation.
 
 The open ecosystem spans two public GitHub organizations and two primary portals maintained in lockstep:
 
 \begin{itemize}[leftmargin=1.4em, itemsep=0.32em, topsep=0.35em]
 \item \textbf{{\ttfamily\small aquarius} lab} (\url{https://aquariuslab.org/}, \url{https://computer.aquariuslab.org/}, \url{https://github.com/aquariuslab}): flagship {\ttfamily\small aquarius} closed-circulation computer, live Plato innerface, Lean 4.35.0 formal proofs, and benchmark suites.
-\item \textbf{{\ttfamily\small colony.\allowbreak{}technology}} (\url{https://colony.technology/}, \url{https://github.com/colonytech}): companion open protocols ({\ttfamily\small softspace}, {\ttfamily\small speedrunpapi}, {\ttfamily\small minefield}, {\ttfamily\small pricklypair}, {\ttfamily\small httpc}, {\ttfamily\small denserender}, {\ttfamily\small particleaccelerator}, {\ttfamily\small frac}) and this monograph's public repository at \url{https://github.com/colonytech/plato}, archived permanently on Zenodo under Version {\ttfamily\small 3.0.0} DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.25202594} and Concept DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.25165508}. Technical, architectural, and contract inquiries route directly through {\ttfamily\small lmtlssss@colony.\allowbreak{}technology}.
+\item \textbf{{\ttfamily\small colony.\allowbreak{}technology}} (\url{https://colony.technology/}, \url{https://github.com/colonytech}): companion open protocols ({\ttfamily\small softspace}, {\ttfamily\small speedrunpapi}, {\ttfamily\small minefield}, {\ttfamily\small pricklypair}, {\ttfamily\small httpc}, {\ttfamily\small denserender}, {\ttfamily\small particleaccelerator}, {\ttfamily\small frac}) and this monograph's public repository at \url{https://github.com/colonytech/plato}, archived permanently on Zenodo under Concept DOI {\ttfamily\small 10.5281/\allowbreak{}zenodo.25165508}. Technical, architectural, and contract inquiries route directly through {\ttfamily\small lmtlssss@colony.\allowbreak{}technology}.
 \end{itemize}
 
 
-\section*{References \& Canonical Receipts}
-\addcontentsline{toc}{section}{References \& Canonical Receipts}
-\begin{enumerate}[leftmargin=1.8em, itemsep=0.3em, label={[\arabic*]}]
-\item lmtlssss, \emph{Plato: From Inference to Innerface (Version 3.0.0)}, aquarius lab Technical Monograph, 14 December 2026. Version DOI: \texttt{10.5281/zenodo.25202594}; Concept DOI (all versions): \texttt{10.5281/zenodo.25165508}. Source: \url{https://github.com/colonytech/plato}.
-\item lmtlssss, \emph{aquarius: Exact Reading and Writing in a Closed Circulation (Version 2.2.0)}, 290 Lean 4.35.0 declarations across 22 modules, Theorems A0--A26. DOI: \texttt{10.5281/zenodo.24958314}. Portal: \url{https://aquariuslab.org/}.
-\item lmtlssss, \emph{softspace and softerspace: Boundary-Locked and Nested Reversible State}, IETF Internet-Draft \texttt{draft-lmtlssss-softspace-03} (Posted 173872). DOI: \texttt{10.5281/zenodo.24985270}.
-\item Companion Formal Preprints on Zenodo: DOIs \texttt{10.5281/zenodo.25093972} through \texttt{10.5281/zenodo.25093980}; and J.\ ``@greebledmind'' A., \emph{Geometria} (eight-book series: \emph{Elementa}, \emph{Complementaris}, \emph{Operativa}, \emph{Temporis}, \emph{Persistentiae}, \emph{Mensurae}, \emph{Manifestationis}, \emph{Reflexiva}, 13 December 2026) and \texttt{resident-softspace} (commit \texttt{fe03dc8}).
-\item Kyle Schwenn, \emph{softspace Incremental Seal (\texttt{ss\_seal\_*} / \texttt{SoftspaceSealVault})}, \texttt{aquariuslab/computer} commit \texttt{c40ae01} (merged \texttt{564179e}, 13 December 2026).
-\item G.~J.~F. van Heijst, \emph{The Behaviour of Vortex Structures Near Solid Obstacles}, 18th Australasian Fluid Mechanics Conference, Launceston, 3--7 December 2012 (paper 412).
-\item Live Production Innerface \& Offline Sovereign Computer: \url{https://computer.aquariuslab.org/} and \url{https://github.com/aquariuslab/computer} (commit \texttt{54b8707}, CI run \texttt{49274806469}, Cloudflare Worker \texttt{385de072-\allowbreak{}8a2b-\allowbreak{}453a-\allowbreak{}8c81-\allowbreak{}16389d660a4b}).
+
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.35em, label={[\arabic*]}]
+\item {\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}, \emph{Plato: From Inference to Innerface (Version 3.1.0)}, Aquarius Lab Technical Monograph, 14 December 2026. Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.25165508}. \url{https://github.com/colonytech/plato}.
+\item {\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}, \emph{Aquarius: Exact Reading and Writing in a Closed Circulation (Version 2.2.0)}, 290 Lean 4.35.0 declarations across 22 modules, Theorems A0--A26, Zenodo, December 2026. \texttt{doi:10.5281/zenodo.24958314}.
+\item {\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}, \emph{Softspace and Softerspace: Boundary-Locked Reversible Computation and Intentional Programming}, IETF Internet-Draft \texttt{draft-\allowbreak{}lmtlssss-\allowbreak{}softspace-03} (Submission 173872), Zenodo, December 2026. \texttt{doi:10.5281/\allowbreak{}zenodo.24985270}.
+\item {\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}, \emph{Shared-State Mining, Payback \& Keyless Authority (Bitcoin Improvement Proposal Draft v0.4.1)}, Zenodo, December 2026. \texttt{doi:10.5281/\allowbreak{}zenodo.24793002}.
+\item Companion Formal Preprints on Zenodo: DOIs \texttt{10.5281/\allowbreak{}zenodo.25093972} through \texttt{10.5281/\allowbreak{}zenodo.25093980}; and J.~``@greebledmind''~A., \emph{Geometria} (eight-book series: \emph{Elementa}, \emph{Complementaris}, \emph{Operativa}, \emph{Temporis}, \emph{Persistentiae}, \emph{Mensurae}, \emph{Manifestationis}, \emph{Reflexiva}, 13 December 2026) and \texttt{resident-softspace}.
+\item Kyle Schwenn, \emph{Softspace Incremental Seal (\texttt{ss\_seal\_*} / \texttt{Softspace\allowbreak{}SealVault})}, \texttt{aquariuslab/\allowbreak{}computer}, December 2026.
+\item G.~J.~F. van Heijst, \emph{The Behaviour of Vortex Structures Near Solid Obstacles}, 18th Australasian Fluid Mechanics Conference, Launceston, 3–7 December 2012 (paper 412).
+\item B.~P. Copenhaver, \emph{Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius}, Cambridge University Press, Cambridge, 1992. (Treatise IV: \emph{The Mixing Bowl or the Monad}.)
+\item E. Fedorenko, S.~T. Piantadosi, and E. Gibson, \emph{Language is primarily a tool for communication rather than thought}, Nature 630 (2024), 575–586.
+\item J. Skilling, \emph{Programming the Hilbert curve}, AIP Conference Proceedings 707 (2004), 381–387.
 \end{enumerate}
+
 \end{document}

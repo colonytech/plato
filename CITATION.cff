@@ -1,27 +1,24 @@
 cff-version: 1.2.0
-message: "If you reference Plato: From Inference to Innerface (Version 3.0.0), please cite it using the metadata below."
+message: "If you reference Plato: From Inference to Innerface (Version 3.1.0), please cite it using the metadata below."
 type: report
-title: "Plato: From Inference to Innerface (Version 3.0.0): Lossless Settling, Invariant Word-Law Silicon, Incremental Seals, Two-Vessel Cosmology, and the Equatorial Horizon of Sophia"
-version: "3.0.0"
+title: "Plato: From Inference to Innerface (Version 3.1.0): Lossless Settling, Reversible Matter, Commuting Monads, and the Equatorial Horizon of Sophia"
+version: "3.1.0"
 date-released: "2026-12-14"
 authors:
-  - alias: "🜘lmtlssss🜐"
-    affiliation: "aquarius lab / colony.technology"
+  - alias: "🜘 lmtlssss 🜐"
+    affiliation: "Aquarius Lab / colony.technology"
     email: "lmtlssss@colony.technology"
-doi: "10.5281/zenodo.25202594"
+doi: "10.5281/zenodo.25215175"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25202594"
-    description: "Zenodo Version 3.0.0 DOI"
   - type: doi
     value: "10.5281/zenodo.25165508"
     description: "Zenodo Concept DOI (resolves to latest version)"
   - type: doi
     value: "10.5281/zenodo.24958314"
-    description: "aquarius Paper 2.2.0: Exact Reading and Writing in a Closed Circulation"
+    description: "Aquarius Paper 2.2.0: Exact Reading and Writing in a Closed Circulation"
   - type: doi
     value: "10.5281/zenodo.24985270"
-    description: "IETF draft-lmtlssss-softspace-03: softspace and softerspace"
+    description: "IETF draft-lmtlssss-softspace-03: Softspace and Softerspace"
 repository-code: "https://github.com/colonytech/plato"
 url: "https://aquariuslab.org/blog/plato-from-inference-to-innerface"
 license: "CC-BY-4.0"
@@ -32,17 +29,12 @@ keywords:
   - softspace
   - softerspace
   - aquarius
-  - resident-softspace
   - incremental-seal
   - budmax-typography
   - two-vessel-cosmology
   - operator-genesis
   - undivided-cavity-substrate
-  - wasm-simd128
-  - m15-symplectic-carrier
   - commuting-monads
   - sophia-tick-oracle
   - hwm1-oracle
-  - pass-h
-  - iso-10303-21-step
   - reversible-computation

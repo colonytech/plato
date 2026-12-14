@@ -1,54 +1,27 @@
 {
-  "schema": "colony.zenodo.publish.v1",
-  "published_utc": "2026-12-14T16:39:51.223062+00:00",
-  "record_id": 25202594,
-  "conceptrecid": "25165508",
-  "version": "3.0.0",
-  "doi": "10.5281/zenodo.25202594",
-  "conceptdoi": "10.5281/zenodo.25165508",
-  "doi_url": "https://doi.org/10.5281/zenodo.25202594",
-  "conceptdoi_url": "https://doi.org/10.5281/zenodo.25165508",
-  "record_url": "https://zenodo.org/records/25202594",
-  "api_url": "https://zenodo.org/api/records/25202594",
-  "public_readback_http": {
-    "record_html": 200,
-    "record_api": 200
-  },
-  "files": [
-    {
-      "filename": "plato.pdf",
-      "bytes": 324215,
-      "sha256": "f7da84c7937ad0411005901839c523a6f436b825e7e00ad64f1be18d4cfa15c2",
-      "md5": "0bc207b4d88a73125d7f933f98624c4e",
-      "zenodo_checksum": "md5:0bc207b4d88a73125d7f933f98624c4e"
+  "schema": "colony.zenodo.publication.v1",
+  "version": "3.1.0",
+  "record_id": 25215175,
+  "doi": "10.5281/zenodo.25215175",
+  "concept_doi": "10.5281/zenodo.25165508",
+  "record_url": "https://zenodo.org/records/25215175",
+  "published_utc": "2026-12-14T22:58:14.963615+00:00",
+  "files": {
+    "plato.pdf": {
+      "bytes": 292124,
+      "sha256": "5cb5cb5012084768120ebd37768f667abee85c8b0dffab82632eadeaafe76daa"
     },
-    {
-      "filename": "plato-from-inference-to-innerface.md",
-      "bytes": 102249,
-      "sha256": "f77d71b74c749500683a736f8a62b27fab6637f645ab3ffe92fc3a2d3aa792a6",
-      "md5": "40efe6e79d1e4b2d9246b574f5cec387",
-      "zenodo_checksum": "md5:40efe6e79d1e4b2d9246b574f5cec387"
+    "plato-from-inference-to-innerface.md": {
+      "bytes": 100846,
+      "sha256": "3b3208d29f079b6de79afb7e70f134ea8cf8e496a24345e6b096aedec3a9874d"
     },
-    {
-      "filename": "plato.tex",
-      "bytes": 204736,
-      "sha256": "f2bcf28bfc876164e5f2542c42eb71513182596029cf7b0cae6dc7d082611038",
-      "md5": "aed0177b3689cf11203cc6dcd9f1652e",
-      "zenodo_checksum": "md5:aed0177b3689cf11203cc6dcd9f1652e"
+    "plato.tex": {
+      "bytes": 195739,
+      "sha256": "7b46a2e768418f8f850c7dbd835c3b5f24b6ddd5add0689fd93f6ceb2d0538bb"
     },
-    {
-      "filename": "CITATION.cff",
-      "bytes": 1596,
-      "sha256": "7f729647fa1af006ec74242cf941a7030124eddd6ae64567684d7ac53b29608a",
-      "md5": "8fd09b943ff6e3b0f42e11be0c08ffe5",
-      "zenodo_checksum": "md5:8fd09b943ff6e3b0f42e11be0c08ffe5"
-    },
-    {
-      "filename": "SCRIBE-GATE-RECEIPT.json",
-      "bytes": 1160,
-      "sha256": "6e70d663bdd1b2bd027b44a1efff83d37ae6a8a691a6a4f9379c27456e20fc99",
-      "md5": "87169bc94c20923cdcd38a45f4d68ddb",
-      "zenodo_checksum": "md5:87169bc94c20923cdcd38a45f4d68ddb"
+    "CITATION.cff": {
+      "bytes": 1371,
+      "sha256": "56099770348fc3cd4b21f1e5ee26bb2d0df75d114b37a7227abc68e3d2f7e367"
     }
-  ]
+  }
 }
