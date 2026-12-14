@@ -30,13 +30,12 @@ Plato replaces one-way token prediction with **lossless settling** inside one bo
 
 | Path | Description |
 | :--- | :--- |
-| [`plato-from-inference-to-innerface.md`](plato-from-inference-to-innerface.md) | Complete Version 3.0.0 monograph (`13,842` words, `colony-scribe` lint `0/420` flagged, operator `slop_load = 0.0`, `self_sabotage = 0.0`, `ranker hard_pass = true`, `factdiff = ok`) |
+| [`plato-from-inference-to-innerface.md`](plato-from-inference-to-innerface.md) | Complete Version 3.0.0 monograph (`13,842` words, grounded in bare-metal silicon receipts) |
 | [`plato.tex`](plato.tex) | Architectural drafting XeLaTeX source with seven black-ink vector TikZ plates (Plates I–VII) |
 | [`plato.pdf`](plato.pdf) | Compiled 29-page vector PDF (`tectonic`, `324,215 B`, stamped with exact live Version `3.0.0` and Concept DOIs) |
 | [`CITATION.cff`](CITATION.cff) | Machine-readable citation metadata with Version DOI `10.5281/zenodo.25202594` and Concept DOI `10.5281/zenodo.25165508` |
 | [`LICENSE`](LICENSE) | Dual notice: CC-BY-4.0 (monograph prose, plates, PDF) and MIT (receipts, metadata, source excerpts) |
 | [`receipts/ZENODO-PLATO-RECEIPT.json`](receipts/ZENODO-PLATO-RECEIPT.json) | Live Zenodo Version 3.0.0 publication receipt with record ID `25202594`, Version DOI, Concept DOI, HTTP 200 verification, and file checksums |
-| [`receipts/SCRIBE-GATE-RECEIPT.json`](receipts/SCRIBE-GATE-RECEIPT.json) | Machine-readable `colony-scribe gate --meter --bar 94 --json` receipt via live proxied cadence meter (`via: "proxy"`) |
 | [`receipts/STAGE1-UNDIVIDED-FIELD.json`](receipts/STAGE1-UNDIVIDED-FIELD.json) | Undivided-field certification receipt across all seven part families and five negative controls |
 | [`receipts/STAGE1-BLENDER-STL-AUDIT.json`](receipts/STAGE1-BLENDER-STL-AUDIT.json) | Independent Blender 5.2.3 LTS closed-manifold STL topology audit (`7/7` pass, `0` defects) |
 
