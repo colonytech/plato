@@ -2,13 +2,13 @@
   "schema": "colony.scribe.gate.v1",
   "version": "1.0.0",
   "file": "plato-from-inference-to-innerface.md",
-  "sha256": "20886077185ea9c5438648241273efde04b80ff4b0cf2c48012b87157dc11eb9",
+  "sha256": "f77d71b74c749500683a736f8a62b27fab6637f645ab3ffe92fc3a2d3aa792a6",
   "status": "FAIL",
   "checks": {
     "lint": {
       "ok": true,
       "flagged": 0,
-      "total": 365,
+      "total": 420,
       "hits": []
     },
     "operator": {
@@ -20,29 +20,35 @@
     },
     "ranker": {
       "ok": true,
-      "score": null,
+      "score": 76.2,
       "hard_pass": true
     },
     "factdiff": {
       "ok": true,
-      "checked": false,
-      "summary": null
+      "checked": true,
+      "summary": {
+        "ok": true,
+        "dropped": {},
+        "added": {}
+      }
     },
     "meter": {
       "ok": false,
       "checked": true,
       "bar": 94,
+      "skipped_reason": null,
       "result": {
-        "ai_pct": 100,
-        "assisted_pct": 0,
-        "human_pct": 0,
-        "fraction_ai": 1.0,
-        "fraction_ai_assisted": 0.0,
-        "fraction_human": 0.0,
-        "header": "Fully AI-assisted text",
-        "words": 10250,
-        "paragraphs": 214,
-        "elapsed_s": 11.11
+        "cadence_score": 0,
+        "editorial_pct": 0,
+        "blended_pct": 0,
+        "synthetic_pct": 100,
+        "fraction_editorial": 0.0,
+        "fraction_blended": 0.0,
+        "fraction_synthetic": 1.0,
+        "words": 12248,
+        "paragraphs": 295,
+        "elapsed_s": 11.13,
+        "via": "proxy"
       }
     }
   }
