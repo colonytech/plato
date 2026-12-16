@@ -9,7 +9,7 @@
 
 ---
 
-Plato replaces one-way forward token inference with **lossless settling** inside one reversible negative-space *innerface*. Every utterance in any Unicode script, spoken phrase, pointer gesture, or live equatorial tick phase enters as entropy and excites an invariant geometric lattice; forward reachability $\mathcal{F}_t$ and backward compatibility $\mathcal{R}_t$ converge at certified *Da'at* equilibrium $\mathcal{D}_t = \mathcal{F}_t \cap \mathcal{R}_t$, while unsettled branches unwind bit-for-bit inside isolated `N5` pockets over `SoftspaceSealVault` (`IMP-9` `224 B` additive-PRF incremental seals committing in `333 ns` with `memcmp == 0` undo) with zero bits leaked into shared state. Beneath the `#000000` aperture run freestanding pure-`softspace` C11/WASM-SIMD128 analytical optics (`softspace_optics.wasm`, `122,365 B`, `0` imports), the zero-import physical law kernel (`softspace_laws.wasm`, `41,140 B`, `7` physical ports), the `419`-operator founding crystal, unfolding `BudMax` polygonal typography, Sophia's `160 B` post-quantum `HWM1-ORACLE` pulse, and strict two-vessel separation between the collective web surface (`computer.aquariuslab.org`) and the sovereign local computer (`aquariuslab/computer`).
+Input settles without loss inside Plato's reversible negative-space *innerface*, so we don't run one-way forward token inference. Forward reachability $\mathcal{F}_t$ and backward compatibility $\mathcal{R}_t$ converge at certified *Da'at* equilibrium $\mathcal{D}_t = \mathcal{F}_t \cap \mathcal{R}_t$ when any Unicode utterance, spoken phrase, pointer gesture, or live equatorial tick phase enters as entropy and excites an invariant geometric lattice, while unsettled branches unwind bit-for-bit inside isolated `N5` pockets over `SoftspaceSealVault` (`IMP-9` `224 B` additive-PRF incremental seals committing in `333 ns` with `memcmp == 0` undo) with zero bits leaked into shared state. Underneath the `#000000` aperture, we're running analytical optics in freestanding pure-`softspace` C11/WASM-SIMD128 (`softspace_optics.wasm` at `122,365 B` with `0` imports), the physical law kernel (`softspace_laws.wasm` at `41,140 B` with zero imports and `7` physical ports), the `419`-operator founding crystal, `BudMax` polygonal type that unfolds as it draws, and Sophia's `160 B` post-quantum `HWM1-ORACLE` pulse. The shared web surface at `computer.aquariuslab.org` and your own local computer in `aquariuslab/computer` stay separate.
 
 ## Files in This Repository
 
@@ -29,7 +29,7 @@ tectonic plato.tex
 
 ## Reproducing the Silicon & Edge Stack
 
-Every physical, cryptographic, optical, and formal claim in this monograph compiles and runs locally without cloud credentials or API keys:
+You don't need cloud credentials or API keys, because we made sure every physical, cryptographic, optical, and formal claim in this monograph compiles and runs locally:
 
 ```bash
 git clone https://github.com/aquariuslab/computer.git
@@ -42,4 +42,4 @@ node app/aquarius-computer.mjs --self-test
 
 ## Inquiries
 
-Technical, architectural, and research correspondence: `lmtlssss@colony.technology`.
+If you've got a question, technical, architectural, or research, email me at `lmtlssss@colony.technology` and I'll answer it.

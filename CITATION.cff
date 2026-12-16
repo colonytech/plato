@@ -18,7 +18,7 @@ identifiers:
     description: "aquarius Paper 2.2.0: Exact Reading and Writing in a Closed Circulation"
   - type: doi
     value: "10.5281/zenodo.24985270"
-    description: "IETF draft-lmtlssss-softspace-03: softspace and softerspace"
+    description: "IETF draft-lmtlssss-softspace-04 (Submission 174368): softspace and softerspace"
 repository-code: "https://github.com/colonytech/plato"
 url: "https://aquariuslab.org/blog/plato-from-inference-to-innerface"
 license: "CC-BY-4.0"
